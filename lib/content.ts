@@ -1,4 +1,5 @@
 import { links } from "./site";
+import { productTerms } from "./terms.mjs";
 import type { ImageName } from "./images";
 
 export type Theme = "lime" | "sage" | "lavender" | "peach" | "forest" | "cream";
@@ -58,7 +59,7 @@ export const products: Record<string, Detail> = {
     action: { label: "Peoples Cash eröffnen", href: links.open }, heading: "Flexibel bleiben. Bereit sein.",
     intro: "Peoples Cash fühlt sich im Alltag wie flexibles Tagesgeld an. In der Produktarchitektur ist es ein verzinstes Girokonto, das nach Depotverknüpfung als Verrechnungskonto dient.",
     features: [
-      { title: "Rücklagen verzinst halten", text: "Halte Geld für Ausgaben und Anlageideen bereit. Du erhältst variable Zinsen auf dein Guthaben. Member+ und Signature profitieren von höheren Zinssätzen." },
+      { title: "Rücklagen verzinst halten", text: "Halte Geld für Ausgaben und Anlageideen bereit. Dein variabler Guthabenzins folgt dem EZB-Einlagensatz. Member+ und Signature erhalten einen festen Aufschlag in Prozentpunkten." },
       { title: "Geld flexibel bewegen", text: "Verschiebe Geld zwischen deinem Everyday-Konto und Peoples Cash. Plane deine Rücklage und deinen nächsten Wertpapierkauf aus einem Guthaben." },
       { title: "Wertpapiere abrechnen", text: "Nach der Depotverknüpfung werden Käufe von hier bezahlt. Erlöse aus Verkäufen fließen zurück auf Peoples Cash." },
       { title: "Mit und ohne Beratung", text: "Peoples Cash ist mit Invest Direct und Invest Personal kombinierbar. Dein Guthaben bleibt vom Wertpapierbestand getrennt." },
@@ -67,14 +68,14 @@ export const products: Record<string, Detail> = {
   },
   direct: {
     label: "Peoples Invest Direct", title: "Dein Geld. Deine Entscheidungen.", image: "direct", theme: "sage", section: "Invest & Save",
-    description: "Mit Peoples Invest Direct investierst du selbstständig in Aktien, ETFs und Fonds. Mit digitalem Depot, Sparplänen und Peoples Cash.",
+    description: "Mit Peoples Invest Direct investierst du selbstständig in Aktien, ETFs und Fonds. Mit meinDepot Neo, Sparplänen und Peoples Cash.",
     text: "Du hast eigene Anlageideen? Handle Aktien, ETFs und Fonds, setze Sparpläne auf und triff deine Entscheidungen selbst.",
     action: { label: "Depot eröffnen", href: links.open }, heading: "Ein Depot für deinen eigenen Plan.",
-    intro: "Invest Direct ist dein Depot für selbstständige Anlageentscheidungen. Du kannst Sparpläne einrichten, Einzelorders aufgeben und dein Portfolio digital im Blick behalten.",
+    intro: `Invest Direct ist dein Depot für selbstständige Anlageentscheidungen. Das zugrunde liegende Depot ist ${productTerms.direct.underlyingProduct}. Du richtest Sparpläne ein, erteilst Onlineorders und behältst dein Portfolio digital im Blick.`,
     features: [
       { title: "Dein Anlageuniversum", text: "Kombiniere Aktien, ETFs und Fonds. Mit Wertpapiersparplänen kannst du regelmäßig investieren und die Rate an deinen Alltag anpassen." },
-      { title: "Digitaler Depotstart", text: "Du eröffnest dein Depot digital. Peoples Cash hält das Guthaben für Käufe bereit und übernimmt die Verrechnung." },
-      { title: "Transparente Kosten", text: "Vor deiner Order siehst du das Orderentgelt, laufende Produktkosten und eventuelle Fremdkosten. Member+ und Signature zahlen ein niedrigeres Orderentgelt." },
+      { title: "Digitaler Depotstart", text: `Ab ${productTerms.direct.minimumAge} Jahren kannst du online ein Einzeldepot für dein eigenes Privatvermögen eröffnen. Peoples Cash dient als Verrechnungskonto. Deine Depotdokumente erhältst du im elektronischen Postfach.` },
+      { title: "Transparente Kosten", text: "Bei Best Execution richtet sich die Wahl des Handelsplatzes nach den Ausführungsgrundsätzen. Wenn du einen Handelsplatz vorgibst, gilt ein anderes Orderentgelt. Vor der Order siehst du die Gesamtkosten." },
     ],
     note: "Wertpapiere können im Wert schwanken. Verluste bis zum Totalverlust sind je nach Produkt möglich. Vergangene Wertentwicklung sagt keine zukünftigen Erträge voraus.",
     related: [{ label: "Peoples Cash verstehen", href: links.cash }, { label: "Persönliche Anlageberatung", href: links.personal }, { label: "Investieren zum Berufseinstieg", href: links.young }],

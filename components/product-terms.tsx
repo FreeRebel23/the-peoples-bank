@@ -1,4 +1,5 @@
 import { products, type Detail } from "@/lib/content";
+import { ecbRateSource } from "@/lib/ecb-rate.mjs";
 import { euro, percent } from "@/lib/format";
 import { salaryBudgetBonus, tiers } from "@/lib/membership.mjs";
 import { links, path } from "@/lib/site";
@@ -15,15 +16,17 @@ export function ProductTerms({ detail }: { detail: Detail }) {
       </aside>;
     case products.cash:
       return <aside className="terms theme--peach">
-        <strong>{percent(cash.annualRate, 2)} p. a. variabel auf Guthaben bis {euro(cash.interestLimit)}</strong>
-        <p>{tiers[1].name} erhält {percent(cashRate(tiers[1]), 2)}, {tiers[2].name} {percent(cashRate(tiers[2]), 2)} p. a. Für Guthaben über {euro(cash.interestLimit)} fallen auf den übersteigenden Betrag keine Zinsen an. Die Kontoführung kostet {euro(0)}.</p>
-        <p>Bei konstant {euro(cash.interestExampleBalance)} und unverändertem Basiszins erhältst du für ein Jahr {euro(cash.interestExampleBalance * cash.annualRate / 100)} brutto.</p>
+        <strong>{percent(cash.benchmark.annualRate, 2)} p. a. variabel auf Guthaben bis {euro(cash.interestLimit)}</strong>
+        <p>Der Basiszins entspricht dem <a href={ecbRateSource}>EZB-Einlagensatz</a>. Steigt oder fällt der Einlagensatz, ändert sich dein Guthabenzins um denselben Betrag.</p>
+        <p>{tiers[1].name} erhält {tiers[1].cashRateBonus.toLocaleString("de-DE")} Prozentpunkte zusätzlich und damit {percent(cashRate(tiers[1]), 2)} p. a. Für {tiers[2].name} sind es {tiers[2].cashRateBonus.toLocaleString("de-DE")} Prozentpunkte zusätzlich und damit {percent(cashRate(tiers[2]), 2)} p. a.</p>
+        <p>Der veröffentlichte Referenzsatz gilt seit <time dateTime={cash.benchmark.effectiveFrom}>{new Intl.DateTimeFormat("de-DE", { dateStyle: "long", timeZone: "UTC" }).format(new Date(cash.benchmark.effectiveFrom))}</time>. Oberhalb von {euro(cash.interestLimit)} bleibt der darüberliegende Betrag unverzinst. Die Kontoführung kostet {euro(0)}.</p>
       </aside>;
     case products.direct:
       return <aside className="terms theme--sage">
-        <strong>{euro(0)} Depotführung · {euro(direct.orderFee)} pro Einzelorder</strong>
-        <p>Sparpläne ab {euro(direct.monthlySavingsMinimum)} monatlich haben kein Ausführungsentgelt. Produktkosten und gegebenenfalls Handelsplatzentgelte fallen separat an.</p>
-        <p>{tiers[1].name} zahlt {euro(tiers[1].directOrderFee)} pro Einzelorder. {tiers[2].name} zahlt für die ersten {tiers[2].freeOrdersPerMonth} Einzelorders pro Kalendermonat {euro(0)}, danach {euro(tiers[2].directOrderFee)} je Order.</p>
+        <strong>{euro(direct.depotFee)} Depotführung · {euro(direct.savingsExecutionFee)} Sparplanausführung</strong>
+        <p>Eine Onlineorder mit Best Execution kostet {euro(direct.bestExecutionFee)}. Wenn du den Handelsplatz vorgibst, zahlst du {euro(direct.bestExecutionFee)} plus {percent(direct.chosenVenueRate, 2)} des Ordervolumens, maximal {euro(direct.chosenVenueOrderCap)} Orderentgelt.</p>
+        <p>An ausländischen Börsen kommt ein Handelsplatzentgelt von {euro(direct.foreignVenueFee)} hinzu. Produktkosten, mögliche Ausgabeaufschläge bei Fondssparplänen und Fremdkosten können zusätzlich anfallen.</p>
+        <p>Die Konditionen folgen dem <a href={direct.priceList}>Preis- und Leistungsverzeichnis für {direct.underlyingProduct}</a> von GENO Broker.</p>
       </aside>;
     case products.personal:
       return <aside className="terms theme--lavender">

@@ -97,10 +97,7 @@ export function MembershipPage() {
               <p>Ab {tier.shares} {tier.shares === 1 ? "Geschäftsanteil" : "Geschäftsanteilen"}</p>
               <ul>
                 <li>{euro(tier.budget)} Vorteilsbudget pro Kalenderjahr</li>
-                <li>{percent(cashRate(tier), 2)} p. a. variabel auf Peoples Cash bis {euro(productTerms.cash.interestLimit)}</li>
-                <li>{tier.freeOrdersPerMonth > 0
-                  ? `Invest Direct: ${tier.freeOrdersPerMonth} Orders pro Monat für ${euro(0)}, danach ${euro(tier.directOrderFee)} je Order`
-                  : `Invest Direct: ${euro(tier.directOrderFee)} pro Einzelorder`}</li>
+                <li>{percent(cashRate(tier), 2)} p. a. variabel auf Peoples Cash bis {euro(productTerms.cash.interestLimit)}. EZB-Einlagensatz{tier.cashRateBonus > 0 ? ` plus ${tier.cashRateBonus.toLocaleString("de-DE")} Prozentpunkte` : ""}.</li>
                 <li>Zugang zur Baufinanzierung und zu Mitgliederveranstaltungen</li>
                 {tier.accountService && <li>{tier.accountService}</li>}
               </ul>
@@ -110,7 +107,7 @@ export function MembershipPage() {
         </div>
       </section>
       <FeatureRows title="Vorteile, die mit deinem Leben gehen." intro="Du setzt dein Jahresbudget für die Leistungen ein, die du nutzt. Für jeden gewählten Vorteil bekommst du gegen Beleg bis zum angegebenen Betrag erstattet." features={[
-        { title: "Financial Benefits", text: "Vergleiche die Konditionen für Peoples Cash und Invest Direct in den Beteiligungsstufen. Alle Mitglieder haben Zugang zu Peoples Home und erhalten mit Everyday als Gehaltskonto ein zusätzliches Vorteilsbudget." },
+        { title: "Financial Benefits", text: "Member+ und Signature erhalten einen Zinsaufschlag bei Peoples Cash. Alle Mitglieder haben Zugang zu Peoples Home und erhalten mit Everyday als Gehaltskonto ein zusätzliches Vorteilsbudget." },
         { title: "Everyday Benefits", text: `Setze bis zu ${euro(perks.mobility.cost)} für Bahn oder Leihrad, bis zu ${euro(perks.sport.cost)} für Sport und bis zu ${euro(perks.carsharing.cost)} für Carsharing ein.` },
         { title: "Life Benefits", text: `Nutze bis zu ${euro(perks.family.cost)} für Familie und Kultur, bis zu ${euro(perks.travel.cost)} für Gepäck und Sitzplatzreservierungen und bis zu ${euro(perks.stay.cost)} für Übernachtungen.` },
         { title: "Community", text: `Mitgliederveranstaltungen und Finanzworkshops stehen allen Stufen offen. Für Finanzkurse und Fachbücher kannst du bis zu ${euro(perks.learning.cost)} aus deinem Vorteilsbudget einsetzen.` },

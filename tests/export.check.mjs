@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import { test } from "node:test";
+import { tiers } from "../lib/membership.mjs";
+import { cashRate, productTerms } from "../lib/terms.mjs";
 
 const root = resolve("out");
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -95,20 +97,25 @@ test("Campaign claims, membership conditions and demo privacy are present in pub
 });
 
 test("Product pages display concrete conditions and keep demo labels out of the commercial copy", () => {
+  const interestRates = tiers.map(tier => new Intl.NumberFormat("de-DE", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2,
+  }).format(cashRate(tier)));
   const conditions = [
     ["/banking/peoples-everyday/", ["1.000", "4,90", "30 "]],
-    ["/invest-save/peoples-cash/", ["2,00", "2,15", "2,30", "50.000"]],
-    ["/invest-save/peoples-invest-direct/", ["0,50", "ersten 5 Einzelorders", "10 "]],
+    ["/invest-save/peoples-cash/", ["EZB-Einlagensatz", "0,1 Prozentpunkte", "0,25 Prozentpunkte", "50.000", ...interestRates]],
+    ["/invest-save/peoples-invest-direct/", ["meinDepot Neo", "0,90", "0,25", "49,99", "GENO Broker"]],
     ["/invest-save/peoples-invest-personal/", ["30 Minuten Erstgespräch", "0,60", "0,15"]],
     ["/home/", ["10, 15 und 20 Jahren", "Sondertilgungen bis zu 5"]],
     ["/life/peoples-kids/", ["ab 7 Jahren", "ab der Geburt", "10 "]],
     ["/life/peoples-future/", ["60 Minuten Vorsorgegespräch"]],
-    ["/membership/", ["60 ", "150 ", "350 ", "gegen Beleg", "Kalenderjahr"]],
+    ["/membership/", ["60 ", "150 ", "350 ", "gegen Beleg", "Kalenderjahr", ...interestRates]],
   ];
   for (const [route, values] of conditions) {
     const main = pages.get(route).match(/<main\b[^>]*>(.*?)<\/main>/s)[1].replace(/<!--.*?-->/g, "").replaceAll(" ", " ");
     for (const value of values) assert.ok(main.includes(value), `${route} · ${value}`);
     assert.doesNotMatch(main, /beispielhaft|Demo-Zins|Demo-Modell|im Modell|Beispielbudget/i, route);
   }
+  assert.ok(pages.get("/invest-save/peoples-cash/").includes(`dateTime="${productTerms.cash.benchmark.effectiveFrom}"`));
+  assert.doesNotMatch(pages.get("/membership/"), /Orders pro Monat für|pro Einzelorder/);
   assert.match(pages.get("/impressum/"), /keine Bankgeschäfte abgewickelt/);
 });

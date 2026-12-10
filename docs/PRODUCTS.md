@@ -10,11 +10,11 @@ Digitales Gehaltskonto. Debitkarte, Apple Pay, Google Pay, Echtzeitüberweisunge
 
 **Peoples Cash** · `/invest-save/peoples-cash/`
 
-Verzinstes flexibles Guthaben. Technisch ein Girokonto, das bei Depotverknüpfung als Verrechnungskonto für Käufe und Verkäufe dient. Für Selbstentscheider und Beratungskunden verfügbar. 2,00 % p. a. variabel auf Guthaben bis 50.000 €, 2,15 % für Member+ und 2,30 % für Signature. Kontoführung für 0 €.
+Verzinstes flexibles Guthaben. Technisch ein Girokonto, das bei Depotverknüpfung als Verrechnungskonto für Käufe und Verkäufe dient. Für Selbstentscheider und Beratungskunden verfügbar. Variabler Guthabenzins in Höhe des EZB-Einlagensatzes auf Guthaben bis 50.000 €. Member+ erhält 0,10 Prozentpunkte zusätzlich, Signature 0,25 Prozentpunkte. Kontoführung für 0 €. [EZB-Leitzinsen](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.de.html)
 
 **Peoples Invest Direct** · `/invest-save/peoples-invest-direct/`
 
-Digitales Selbstentscheider-Depot nach dem Konzept von meinDepot neo. Aktien, ETFs, Fonds, Sparpläne und Peoples Cash. Depotführung für 0 €, Einzelorder für 1 €, Sparpläne ohne Ausführungsentgelt ab 10 € monatlich. Mitgliederrabatte ab Member+. Der Kunde entscheidet über seine Anlagen. Die Detailseite erläutert mögliche Verluste.
+Digitales Selbstentscheider-Depot mit meinDepot Neo als zugrunde liegendem Produkt. Einzeldepot ab 18 Jahren, Onlineorders, elektronisches Postfach und Peoples Cash als Verrechnungskonto. Depotführung und Sparplanausführung für 0 €, Best-Execution-Order für 0,90 €. Bei eigener Handelsplatzwahl 0,90 € plus 0,25 % vom Ordervolumen, maximal 49,99 € Orderentgelt. An ausländischen Börsen kommen 25 € Handelsplatzentgelt hinzu. Weitere Kosten richten sich nach dem Preisverzeichnis. [GENO Broker, Preis- und Leistungsverzeichnis](https://atruvia.scene7.com/is/content/atruvia/10000013_PLVpdf)
 
 **Peoples Invest Personal** · `/invest-save/peoples-invest-personal/`
 

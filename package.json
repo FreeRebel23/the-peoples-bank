@@ -13,7 +13,8 @@
     "start": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
     "test:site": "node --test tests/export.check.mjs",
-    "check": "npm run build && npm run typecheck && npm test && npm run test:site"
+    "check": "npm run build && npm run typecheck && npm test && npm run test:site",
+    "refresh:cash-rate": "node scripts/refresh-cash-rate.mjs"
   },
   "engines": {
     "node": ">=22.20.0"

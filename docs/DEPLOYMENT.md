@@ -23,6 +23,8 @@ docker compose ps
 
 ## Betrieb auf einem freigegebenen Host
 
+Aktualisiere den EZB-Einlagensatz vor dem Build mit `npm run refresh:cash-rate`. Der Befehl liest den zuletzt wirksam gewordenen Satz aus der offiziellen EZB-Datenreihe und schreibt ihn mit Wirksamkeitsdatum in `lib/ecb-deposit-rate.json`. Der statische Build verwendet diesen Stand.
+
 Setze `SITE_ORIGIN` beim Build auf die erwartete öffentliche HTTPS-Origin. Der Wert geht in Canonical, Sitemap, Robots und Open Graph ein. Ändere `BANK_PORT` auf den geprüften Loopback-Port und `IMAGE_TAG` auf die gewünschte Git-Revision.
 
 ```sh
@@ -40,6 +42,6 @@ Prüfe öffentlich HTTPS, `/healthz`, `/robots.txt`, `/sitemap.xml`, eine tiefe 
 
 ## Öffentliche Demo über GitHub Pages
 
-Der manuelle Workflow **Public demo** baut den gleichen Export mit Origin und Unterpfad von GitHub Pages und führt zuvor den Website-Check aus. Projektseiten akzeptieren den durch den Workflow gesetzten `NEXT_PUBLIC_BASE_PATH`. Inhalte, Bilder und Metadaten bleiben unter diesem Pfad erreichbar. `robots.txt` liegt auf Projektseiten unter dem veröffentlichten Projektpfad. Für Crawler ist die öffentlich abrufbare Sitemap der direkte Einstieg.
+Der manuelle Workflow **Public demo** ruft vor dem Export den maßgeblichen EZB-Einlagensatz ab und führt den Website-Check aus. Ein Abruffehler beendet den laufenden Deploy. Die vorige Website bleibt erreichbar. Die statisch sichtbaren Werte aktualisieren sich bei einer erfolgreichen Veröffentlichung. Projektseiten akzeptieren den durch den Workflow gesetzten `NEXT_PUBLIC_BASE_PATH`. Inhalte, Bilder und Metadaten bleiben unter diesem Pfad erreichbar. `robots.txt` liegt auf Projektseiten unter dem veröffentlichten Projektpfad. Für Crawler ist die öffentlich abrufbare Sitemap der direkte Einstieg.
 
 Die Demo verarbeitet keine Transaktionen und fordert keine Zugangsdaten an. [GitHub-Pages-Nutzungsgrenzen](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
