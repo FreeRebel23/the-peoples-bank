@@ -1,5 +1,5 @@
 import { Arrow, ButtonLink, CampaignBand, CampaignImage, CampaignTiles, Closing, TextLink } from "@/components/site";
-import { audiences, campaigns, products } from "@/lib/content";
+import { audienceTiles, campaigns, products } from "@/lib/content";
 import { links, metadata as pageMetadata, path } from "@/lib/site";
 
 const metadataHome = {
@@ -7,12 +7,6 @@ const metadataHome = {
   description: "Entdecke The Peoples Bank. Digitales Gehaltskonto, verzinstes Guthaben, Geldanlage, Wohnen und genossenschaftliche Teilhabe.",
 };
 export const metadata = pageMetadata(metadataHome.title, metadataHome.description, "/");
-
-const life = [
-  { ...audiences.young, text: "Erstes Gehalt, erste Wohnung, eigene Entscheidungen.", action: { label: "Young Life entdecken", href: links.young } },
-  { ...audiences.family, text: "Gemeinsame Finanzen, Zeit für euch und Platz für große Träume.", action: { label: "Family Life entdecken", href: links.family } },
-  { ...audiences.best, text: "Mehr Freiheit für all das, was du noch vorhast.", action: { label: "Best Life entdecken", href: links.best } },
-];
 
 const quickLinks = [
   { label: "Konto & Karte", hint: "Banking für jeden Tag", href: links.everyday },
@@ -70,7 +64,7 @@ export default function Home() {
           <div><p className="eyebrow">Peoples Life</p><h2>Das Leben hat viele Pläne.</h2></div>
           <p>Wo du gerade stehst, entscheidest du. Finde Banking für das, was dich jetzt bewegt.</p>
         </div>
-        <CampaignTiles items={life} audience />
+        <CampaignTiles items={audienceTiles} audience />
       </section>
 
       <div className="home-membership wrap"><CampaignBand campaign={campaigns.membership} reverse /></div>

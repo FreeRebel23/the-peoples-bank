@@ -104,6 +104,13 @@ img { display: block; max-width: 100%; }
 .closing p { margin-top: var(--s-3); font-size: var(--text-lede); }
 .closing .button { flex-shrink: 0; }
 
+.life-benefits { margin-block-start: var(--panel-pad); padding: var(--panel-pad); border-radius: var(--radius-lg); }
+.life-benefits h2 { max-width: var(--headline-measure); }
+.life-benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--s-8); }
+.life-benefits-grid article { display: flex; flex-direction: column; align-items: start; gap: var(--s-3); padding-top: var(--s-4); border-top: var(--stroke) solid var(--pine); }
+.life-benefits-grid .text-link { margin-top: auto; padding-top: var(--s-2); }
+.life-benefits + .feature-section { padding-block-start: var(--panel-pad); }
+
 .breadcrumb { font-size: var(--text-sm); padding-block: var(--s-4); color: var(--muted); }
 .breadcrumb ol { display: flex; flex-wrap: wrap; list-style: none; gap: var(--s-2); padding: 0; }
 .breadcrumb li + li::before { content: "/"; margin-right: var(--s-2); }
@@ -212,6 +219,7 @@ input[type="checkbox"] { width: var(--s-5); height: var(--s-5); margin: 0; accen
 }
 @media (max-width: 720px) {
   .home-hero, .detail-hero, .campaign-band, .campaign-band--reverse, .feature-section, .tools-wrap { grid-template-columns: minmax(0, 1fr); }
+  .life-benefits-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-copy { padding: var(--s-8) 0 var(--s-6); }
   .home-hero { margin-top: 0; }
   .hero-copy h1 { margin-block: var(--s-4); }

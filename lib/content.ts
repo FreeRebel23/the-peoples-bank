@@ -1,5 +1,6 @@
 import { links } from "./site";
-import { productTerms } from "./terms.mjs";
+import { euro } from "./format";
+import { lifeTerms, productTerms } from "./terms.mjs";
 import type { ImageName } from "./images";
 
 export type Theme = "lime" | "sage" | "lavender" | "peach" | "forest" | "cream";
@@ -11,7 +12,11 @@ export type Campaign = {
 export type Detail = Campaign & {
   section: string; description: string; heading: string; intro: string;
   features: Feature[]; note?: string; related: Action[];
+  lifeBenefits?: { title: string; items: (Feature & { id: string; action: Action })[] };
 };
+
+type Audience = Detail & { teaser: string; lifeBenefits: NonNullable<Detail["lifeBenefits"]> };
+
 export const campaigns = {
   everyday: {
     label: "Peoples Everyday", title: "Dein Gehalt kann mehr.", image: "everyday", theme: "lavender",
@@ -137,13 +142,36 @@ export const products: Record<string, Detail> = {
   },
 };
 
-export const audiences: Record<string, Detail> = {
+const { young, family, best } = lifeTerms;
+
+export const audiences = {
   young: {
     label: "Young Life", title: "Große Pläne. Kleines Budget. Na und?", image: "young", theme: "sage", section: "Life",
-    description: "Young Life begleitet Berufseinstieg, erstes Gehalt, erste Wohnung, Reisen und den Einstieg in Sparpläne und Membership.",
+    description: `Young Life bietet ${young.feeWaiverMonths} Monate kostenloses Everyday Banking zum Berufsstart, ein Geldstart-Gespräch und bis zu ${euro(young.courseReimbursement)} für einen Finanzkurs.`,
     text: "Erstes Gehalt, eigene Wohnung, raus in die Welt. Bring dein Geld in Form und mach Platz für deine Pläne.",
-    action: { label: "Dein erstes Gehaltskonto", href: links.everyday }, heading: "Fang da an, wo du gerade bist.",
+    teaser: `${young.feeWaiverMonths} Monate ohne Kontogebühr zum Start. Dazu ein Geldstart-Gespräch und Zuschuss zum Finanzkurs.`,
+    action: { label: "Young Life Vorteile ansehen", href: "#leistungen" }, heading: "Fang da an, wo du gerade bist.",
     intro: "Young Life begleitet den Start in die finanzielle Unabhängigkeit. Entscheidend ist, was du vorhast.",
+    lifeBenefits: {
+      title: "Mehr Spielraum für deinen Start.",
+      items: [
+        {
+          id: "startvorteil", title: `${young.feeWaiverMonths} Monate Everyday für ${euro(0)}`,
+          text: `Du startest während Ausbildung oder Studium oder hast in den letzten ${young.firstJobEligibilityMonths} Monaten deinen ersten Job begonnen? Bei deiner ersten Everyday-Eröffnung entfällt die Kontogebühr für ${young.feeWaiverMonths} Monate ab Eröffnung. Ein Nachweis über Ausbildung, Studium oder Berufseinstieg genügt. Die Gehaltshöhe spielt für den Startvorteil keine Rolle.`,
+          action: { label: "Peoples Everyday ansehen", href: links.everyday },
+        },
+        {
+          id: "geldstart", title: `${young.moneyStartMinutes} Minuten für deinen Geldstart`,
+          text: `Mit dem Young Life Startvorteil bekommst du einmalig ein Gespräch für ${euro(0)}. Du gehst mit einem Monatsbudget, einer Rücklagenrate und einem Plan für deine erste größere Ausgabe heraus.`,
+          action: { label: "Rücklagen mit Peoples Cash", href: links.cash },
+        },
+        {
+          id: "finanzkurs", title: `Bis zu ${euro(young.courseReimbursement)} für deinen Finanzkurs`,
+          text: `Wenn du den Young Life Startvorteil nutzt, erstatten wir dir im ersten Kontojahr einmalig bis zu ${euro(young.courseReimbursement)} für einen Finanzbildungskurs gegen Beleg. Für dieselbe Ausgabe kannst du entweder diese Erstattung oder dein Membership-Vorteilsbudget nutzen.`,
+          action: { label: "Zum Young Life Startvorteil", href: "#startvorteil" },
+        },
+      ],
+    },
     features: [
       { title: "Vom ersten Gehalt zur ersten Rücklage", text: "Verschaffe dir mit Everyday einen Überblick über Miete, Fixkosten und Freizeit. Lege nach dem Gehalt automatisch Geld für Kaution, Reisen oder unerwartete Ausgaben zurück." },
       { title: "Investieren lernen", text: "Verstehe, wie ETFs, Streuung und Schwankungen zusammenhängen. Wenn du selbst entscheiden willst, kannst du mit Invest Direct einen Sparplan nach deinen Möglichkeiten planen." },
@@ -153,10 +181,31 @@ export const audiences: Record<string, Detail> = {
   },
   family: {
     label: "Family Life", title: "Kleine Menschen. Große Zukunft.", image: "family", theme: "peach", section: "Life",
-    description: "Family Life bringt gemeinsame Finanzen, Kinderdepot, Absicherung, Eigenheim und Familienvorteile zusammen.",
+    description: `Family Life bietet ${euro(family.starterCredit)} Startguthaben fürs JuniorDepot nach den ersten Sparraten, Familienbudget und einen jährlichen Finanzcheck.`,
     text: "Zwischen Frühstück, Kita und dem Traum vom eigenen Zuhause. Organisiere das Geld gemeinsam und schaffe mehr Zeit für euer Leben.",
-    action: { label: "Familienbanking entdecken", href: links.everyday }, heading: "Viele Pläne. Ein guter Überblick.",
+    teaser: `${euro(family.starterCredit)} Startguthaben fürs JuniorDepot nach den ersten Sparraten. Dazu Familienbudget und jährlicher Finanzcheck.`,
+    action: { label: "Family Life Vorteile ansehen", href: "#leistungen" }, heading: "Viele Pläne. Ein guter Überblick.",
     intro: "Family Life verbindet gemeinsame Ausgaben, eigene Rücklagen und den Vermögensaufbau für deine Kinder. Für jede Familie sieht der passende Plan anders aus.",
+    lifeBenefits: {
+      title: "Mehr für euer Familienbudget.",
+      items: [
+        {
+          id: "junior-startguthaben", title: `${euro(family.starterCredit)} Startguthaben fürs JuniorDepot`,
+          text: `Für das erste JuniorDepot deines Kindes gibt es einmalig ${euro(family.starterCredit)}. Voraussetzung sind ${family.requiredSavingsRuns} ausgeführte monatliche ETF-Sparraten von je mindestens ${euro(productTerms.kids.monthlySavingsMinimum)} in den ersten ${family.savingsWindowMonths} Monaten. Das Startguthaben geht auf das zum JuniorDepot gehörende Konto und gehört deinem Kind.`,
+          action: { label: "JuniorDepot bei Peoples Kids", href: links.kids },
+        },
+        {
+          id: "familienbudget", title: "Ein Familienbudget, zwei Zugänge",
+          text: "Im Everyday-Gemeinschaftskonto legt ihr gemeinsam ein Monatsbudget und Sparziele für den Haushalt an. Beide Kontoinhaber sehen Ausgaben und Fortschritt. Persönliche Konten bleiben privat.",
+          action: { label: "Gemeinschaftskonto ansehen", href: links.everyday },
+        },
+        {
+          id: "familien-finanzcheck", title: `${family.financeCheckMinutes} Minuten Familien-Finanzcheck`,
+          text: `Mit einem Gemeinschaftskonto oder JuniorDepot bekommt ihr pro Familie und Kalenderjahr einen Finanzcheck für ${euro(0)}. Ihr geht mit einer Übersicht über gemeinsame Fixkosten, Rücklagen und Sparraten für eure Kinder nach Hause.`,
+          action: { label: "Peoples Kids ansehen", href: links.kids },
+        },
+      ],
+    },
     features: [
       { title: "Gemeinsame Finanzen organisieren", text: "Nutze ein Gemeinschaftskonto für laufende Ausgaben und behalte getrennte Rücklagen für Notfälle. Klärt zusammen, welche Risiken ihr absichern wollt." },
       { title: "Für Kinder vorsorgen", text: "Mit Kinderkonto, Sparzielen und JuniorDepot kannst du finanzielle Bildung und langfristigen Vermögensaufbau verbinden." },
@@ -166,10 +215,31 @@ export const audiences: Record<string, Detail> = {
   },
   best: {
     label: "Best Life", title: "Das Beste kommt noch.", image: "best", theme: "lavender", section: "Life",
-    description: "Best Life begleitet Ruhestand, Vermögensanlage, Reisen, Modernisierung und Vermögensübertragung mit persönlicher Beratung.",
+    description: `Best Life bietet einen jährlichen Ruhestandscheck, Hilfe bei der Vorbereitung der Vermögensübergabe und bis zu ${euro(best.energyAdviceReimbursement)} Zuschuss zur Energieberatung für Mitglieder.`,
     text: "Mehr Zeit für deine Ideen. Mehr Freiheit für deine Entscheidungen. Mach dein Vermögen fit für das, worauf du dich freust.",
-    action: { label: "Ruhestand und Vermögen planen", href: links.future }, heading: "Dein nächstes Kapitel bestimmst du.",
+    teaser: `Jährlicher Ruhestandscheck, Hilfe bei der Vermögensübergabe und bis zu ${euro(best.energyAdviceReimbursement)} zur Energieberatung für Mitglieder.`,
+    action: { label: "Best Life Vorteile ansehen", href: "#leistungen" }, heading: "Dein nächstes Kapitel bestimmst du.",
     intro: "Best Life richtet sich an Menschen, die ihre Möglichkeiten für die nächsten Jahre bewusst gestalten. Das kann vor, während oder nach dem Berufsleben sein.",
+    lifeBenefits: {
+      title: "Gute Pläne für die nächsten Jahre.",
+      items: [
+        {
+          id: "ruhestandscheck", title: `${best.retirementCheckMinutes} Minuten Ruhestandscheck pro Jahr`,
+          text: `Liegt dein Ruhestand in den nächsten ${best.yearsToRetirement} Jahren oder hat er schon begonnen? Einmal pro Kalenderjahr besprichst du für ${euro(0)} mit Peoples Future, wie viel du monatlich brauchst, welche Rücklage du behältst und welche Entnahmen du planen kannst.`,
+          action: { label: "Peoples Future ansehen", href: links.future },
+        },
+        {
+          id: "vermoegensuebergabe", title: `${best.wealthTransferMinutes} Minuten zur Vermögensübergabe`,
+          text: `In einem einmaligen Gespräch für ${euro(0)} ordnest du Konten, Depots, Vollmachten und deine Fragen zur Weitergabe. Du bekommst eine Liste mit Unterlagen und Fragen für deine Familie, deine Rechtsberatung oder deine Steuerberatung.`,
+          action: { label: "Vermögensübergabe vorbereiten", href: links.future },
+        },
+        {
+          id: "modernisierungszuschuss", title: `Bis zu ${euro(best.energyAdviceReimbursement)} für die Energieberatung`,
+          text: `Als Mitglied bekommst du für ein mit Peoples Home modernisiertes Objekt einmalig bis zu ${euro(best.energyAdviceReimbursement)} Beratungskosten erstattet. Die Energieberatung muss dasselbe Objekt betreffen. Die Erstattung erfolgt gegen Rechnung, sobald die Modernisierungsfinanzierung ausgezahlt ist.`,
+          action: { label: "Modernisieren mit Peoples Home", href: links.home },
+        },
+      ],
+    },
     features: [
       { title: "Vorfreude in einen Plan verwandeln", text: "Plane verfügbare Mittel für Reisen, Hobbys und Alltag. Besprich mit Invest Personal, wie viel du investiert halten willst und welche Rücklage dir Sicherheit gibt." },
       { title: "Dein Zuhause weiterdenken", text: "Plane ein energieeffizientes oder komfortableres Zuhause. Als Mitglied kannst du deine Modernisierung mit Peoples Home finanzieren." },
@@ -177,4 +247,9 @@ export const audiences: Record<string, Detail> = {
     ],
     related: [{ label: "Invest Personal", href: links.personal }, { label: "Modernisierung", href: links.home }, { label: "Peoples Future", href: links.future }],
   },
-};
+} satisfies Record<string, Audience>;
+
+export const audienceTiles = (["young", "family", "best"] as const).map(key => {
+  const audience = audiences[key];
+  return { ...audience, text: audience.teaser, action: { label: `${audience.label} entdecken`, href: links[key] } };
+});

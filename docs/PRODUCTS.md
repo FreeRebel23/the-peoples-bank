@@ -36,6 +36,10 @@ Kinderkonto, JuniorDepot, Sparziele, Finanzbildung und langfristige Sparpläne. 
 
 Planung für Ruhestand, Vorsorge, langfristigen Vermögensaufbau, Vermögensstrukturierung und Vermögensübergang. 60-minütiges Vorsorgegespräch für 0 €. Für ein anschließendes Depot mit Beratung gelten die Konditionen von Invest Personal.
 
+## Vorteile in den Lebenswelten
+
+Young Life ergänzt Everyday um zwölf Monate gebührenfreie Kontoführung für berechtigte Neueinsteiger. Family Life ergänzt das JuniorDepot um ein Startguthaben nach sechs Sparraten und das Gemeinschaftskonto um ein gemeinsam verwaltetes Haushaltsbudget. Best Life ergänzt Peoples Future um den jährlichen Ruhestandscheck und Peoples Home um eine Erstattung für Energieberatung bei ausgezahlter Modernisierungsfinanzierung. Die jeweiligen Zugangsvoraussetzungen stehen bei den [Lebenswelten](AUDIENCES.md).
+
 ## Modellkonditionen
 
 `lib/terms.mjs` enthält die Produktkonditionen. `lib/membership.mjs` ergänzt Beteiligungsstufen und Erstattungsbeträge. `lib/format.ts` formatiert die Angaben. Diese Konditionen gehören zum fiktiven Bankangebot.

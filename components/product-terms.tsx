@@ -3,7 +3,7 @@ import { ecbRateSource } from "@/lib/ecb-rate.mjs";
 import { euro, percent } from "@/lib/format";
 import { salaryBudgetBonus, tiers } from "@/lib/membership.mjs";
 import { links, path } from "@/lib/site";
-import { cashRate, productTerms } from "@/lib/terms.mjs";
+import { cashRate, lifeTerms, productTerms } from "@/lib/terms.mjs";
 
 export function ProductTerms({ detail }: { detail: Detail }) {
   const { everyday, cash, direct, personal, home, kids, future } = productTerms;
@@ -11,7 +11,7 @@ export function ProductTerms({ detail }: { detail: Detail }) {
     case products.everyday:
       return <aside className="terms theme--sage">
         <strong>{euro(0)} Kontoführung ab {euro(everyday.salaryThreshold)} Gehalt im Monat</strong>
-        <p>Sonst zahlst du {euro(everyday.monthlyFee)} monatlich. Eine Debitkarte pro Kontoinhaber und ein Gemeinschaftskonto sind inklusive.</p>
+        <p>Die reguläre Kontogebühr unterhalb der Gehaltsschwelle beträgt {euro(everyday.monthlyFee)} monatlich. Mit dem <a href={path(links.young + "#startvorteil")}>Young Life Startvorteil</a> kostet die Kontoführung in den ersten {lifeTerms.young.feeWaiverMonths} Monaten {euro(0)}. Eine Debitkarte pro Kontoinhaber und ein Gemeinschaftskonto sind inklusive.</p>
         <p>Als Mitglied erhältst du {euro(salaryBudgetBonus)} zusätzliches Vorteilsbudget pro Kalenderjahr, wenn in den letzten drei Kalendermonaten jeweils mindestens {euro(everyday.salaryThreshold)} Gehalt eingegangen sind.</p>
       </aside>;
     case products.cash:
@@ -37,16 +37,19 @@ export function ProductTerms({ detail }: { detail: Detail }) {
       return <aside className="terms theme--peach">
         <strong>{home.initialSessionMinutes} Minuten Finanzierungsgespräch für {euro(0)}</strong>
         <p>Für Kauf, Neubau und Anschlussfinanzierung kannst du zwischen {home.fixedRateYears[0]}, {home.fixedRateYears[1]} und {home.fixedRateYears[2]} Jahren Zinsbindung wählen. Jährliche Sondertilgungen bis zu {percent(home.annualExtraRepaymentRate)} der ursprünglichen Darlehenssumme sind inklusive.</p>
+        <p>Bei einer ausgezahlten Modernisierungsfinanzierung erhalten Mitglieder mit Best Life <a href={path(links.best + "#modernisierungszuschuss")}>bis zu {euro(lifeTerms.best.energyAdviceReimbursement)} zur Energieberatung</a>.</p>
       </aside>;
     case products.kids:
       return <aside className="terms theme--peach">
         <strong>{euro(0)} für Kinderkonto und JuniorDepot</strong>
         <p>Das Kinderkonto gibt es ab {kids.accountMinimumAge} Jahren, das JuniorDepot ab der Geburt. ETF-Sparpläne starten ab {euro(kids.monthlySavingsMinimum)} im Monat ohne Ausführungsentgelt. Produktkosten fallen separat an.</p>
+        <p>Mit Family Life bekommt dein Kind <a href={path(links.family + "#junior-startguthaben")}>{euro(lifeTerms.family.starterCredit)} Startguthaben nach {lifeTerms.family.requiredSavingsRuns} Sparraten</a> für sein erstes JuniorDepot.</p>
       </aside>;
     case products.future:
       return <aside className="terms theme--sage">
         <strong>{future.initialSessionMinutes} Minuten Vorsorgegespräch für {euro(0)}</strong>
         <p>Du gehst mit einer Übersicht über deine Einnahmen, Rücklagen und nächsten Schritte aus dem Gespräch. Wenn du anschließend ein Depot mit Beratung eröffnest, gelten die <a href={path(links.personal)}>Konditionen von Invest Personal</a>.</p>
+        <p>Best Life bietet dir den <a href={path(links.best + "#ruhestandscheck")}>jährlichen Ruhestandscheck</a> zur Planung deiner Rücklagen und Entnahmen.</p>
       </aside>;
     default:
       return null;

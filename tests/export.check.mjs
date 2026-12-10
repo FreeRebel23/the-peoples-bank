@@ -127,3 +127,38 @@ test("Peoples Cash explains access and depot settlement in customer language", (
   assert.match(html, /Peoples Cash kannst du auch ohne Depot nutzen/);
   assert.doesNotMatch(html, /Produktarchitektur|fühlt sich im Alltag wie flexibles Tagesgeld/);
 });
+
+test("Each Life page exposes its own benefits and eligibility in the static HTML", () => {
+  const expected = [
+    ["/life/young-life/", ["12 Monate Everyday für 0 €", "ersten Job", "Nachweis", "Gehaltshöhe", "30 Minuten", "25 €", "gegen Beleg"]],
+    ["/life/family-life/", ["25 € Startguthaben", "6 ausgeführte monatliche ETF-Sparraten", "je mindestens 10 €", "gehört deinem Kind", "zwei Zugänge", "45 Minuten", "Kalenderjahr"]],
+    ["/life/best-life/", ["60 Minuten Ruhestandscheck pro Jahr", "nächsten 10 Jahren", "45 Minuten zur Vermögensübergabe", "bis zu 150 €", "Als Mitglied", "einmalig", "Modernisierungsfinanzierung ausgezahlt"]],
+  ];
+
+  for (const [route, conditions] of expected) {
+    const html = pages.get(route);
+    const benefits = html.match(/<section\b[^>]*id="leistungen"[^>]*>(.*?)<\/section>/s)[1]
+      .replace(/<!--.*?-->/g, "").replaceAll(" ", " ");
+    assert.match(html, /href="#leistungen"/, route);
+    assert.equal(extract(benefits, /(<h3>)/g).length, 3, route);
+    for (const condition of conditions) assert.ok(benefits.includes(condition), `${route} · ${condition}`);
+  }
+});
+
+test("Life benefits are discoverable from overviews and the relevant product terms", () => {
+  for (const route of ["/", "/life/"]) {
+    const html = pages.get(route).replace(/<!--.*?-->/g, "").replaceAll(" ", " ");
+    assert.match(html, /12 Monate ohne Kontogebühr/);
+    assert.match(html, /25 € Startguthaben/);
+    assert.match(html, /150 € zur Energieberatung/);
+  }
+  const productLinks = [
+    ["/banking/peoples-everyday/", "/life/young-life/#startvorteil"],
+    ["/life/peoples-kids/", "/life/family-life/#junior-startguthaben"],
+    ["/home/", "/life/best-life/#modernisierungszuschuss"],
+    ["/life/peoples-future/", "/life/best-life/#ruhestandscheck"],
+  ];
+  for (const [route, target] of productLinks) {
+    assert.ok(pages.get(route).includes(`href="${base}${target}"`), route);
+  }
+});

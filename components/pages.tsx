@@ -1,4 +1,4 @@
-import { audiences, campaigns, products, type Campaign, type Detail } from "@/lib/content";
+import { audienceTiles, campaigns, products, type Campaign, type Detail } from "@/lib/content";
 import { euro, percent } from "@/lib/format";
 import { perks, salaryBudgetBonus, sharePrice, tiers } from "@/lib/membership.mjs";
 import { cashRate, productTerms } from "@/lib/terms.mjs";
@@ -9,9 +9,24 @@ import { BenefitTool, OwnershipTool } from "./membership-tools";
 import { Breadcrumb, CampaignTiles, Closing, DetailHero, FeatureRows, Related, TextLink } from "./site";
 
 export function DetailPage({ detail }: { detail: Detail }) {
+  const benefits = detail.lifeBenefits;
   return (
     <>
       <DetailHero campaign={detail} section={detail.section} />
+      {benefits && (
+        <section className={`life-benefits wrap theme--${detail.theme}`} id="leistungen">
+          <h2>{benefits.title}</h2>
+          <div className="life-benefits-grid">
+            {benefits.items.map(benefit => (
+              <article id={benefit.id} key={benefit.id}>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+                <TextLink action={benefit.action} />
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <FeatureRows title={detail.heading} intro={detail.intro} features={detail.features}><ProductTerms detail={detail} /></FeatureRows>
       {detail.note && <aside className="risk-note wrap"><p>{detail.note}</p></aside>}
       <Related items={detail.related} />
@@ -19,12 +34,6 @@ export function DetailPage({ detail }: { detail: Detail }) {
     </>
   );
 }
-
-const audienceTiles = [
-  { ...audiences.young, action: { label: "Young Life entdecken", href: links.young } },
-  { ...audiences.family, action: { label: "Family Life entdecken", href: links.family } },
-  { ...audiences.best, action: { label: "Best Life entdecken", href: links.best } },
-];
 
 export function OverviewPage({ type }: { type: "banking" | "invest" | "life" }) {
   if (type === "banking") return (
