@@ -2,6 +2,11 @@ name: Public demo
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested demo to GitHub Pages
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -31,6 +36,7 @@ jobs:
           path: out
 
   publish:
+    if: inputs.publish
     needs: export
     runs-on: ubuntu-latest
     permissions:
