@@ -4,7 +4,7 @@ import { links, metadata as pageMetadata, path } from "@/lib/site";
 
 const metadataHome = {
   title: "The Peoples Bank – Dein Geld. Deine Bank. Dein Anteil.",
-  description: "Entdecke The Peoples Bank. Digitales Gehaltskonto, verzinstes Guthaben, Geldanlage, Wohnen und echte Teilhabe im Modell einer Genossenschaftsbank.",
+  description: "Entdecke The Peoples Bank. Digitales Gehaltskonto, verzinstes Guthaben, Geldanlage, Wohnen und genossenschaftliche Teilhabe.",
 };
 export const metadata = pageMetadata(metadataHome.title, metadataHome.description, "/");
 

@@ -1,32 +1,18 @@
-import { audiences, campaigns, membershipBenefits, products, type Campaign, type Detail } from "@/lib/content";
+import { audiences, campaigns, products, type Campaign, type Detail } from "@/lib/content";
 import { euro, percent } from "@/lib/format";
-import { demoTerms, sharePrice, tiers } from "@/lib/membership.mjs";
+import { perks, salaryBudgetBonus, sharePrice, tiers } from "@/lib/membership.mjs";
+import { cashRate, productTerms } from "@/lib/terms.mjs";
+import { ProductTerms } from "./product-terms";
 import { links, origin, path } from "@/lib/site";
 import { LoginDemo, OpenDemo } from "./demo";
 import { BenefitTool, OwnershipTool } from "./membership-tools";
 import { Breadcrumb, CampaignTiles, Closing, DetailHero, FeatureRows, Related, TextLink } from "./site";
 
-function Terms({ detail }: { detail: Detail }) {
-  if (detail === products.everyday) {
-    return <aside className="terms theme--sage">
-      <strong>Gehaltsvorteil im Demo-Modell</strong>
-      <p>{euro(0)} Kontoführung ab {euro(demoTerms.minimumSalary)} regelmäßigem monatlichem Gehaltseingang. Ohne diesen Gehaltseingang {euro(demoTerms.everydayBaseMonthlyFee)} pro Monat. Für Mitglieder kann die aktive Hauptbankverbindung das Vorteilsbudget erhöhen.</p>
-    </aside>;
-  }
-  if (detail === products.cash) {
-    return <aside className="terms theme--peach">
-      <strong>{percent(demoTerms.cashApr)} p. a. variabel · Demo-Zins</strong>
-      <p>Bei konstant {euro(demoTerms.cashExampleBalance)} und unverändertem Zins wären das {euro(demoTerms.cashExampleBalance * demoTerms.cashApr / 100)} brutto für ein Jahr. Die Demo nimmt kein Guthaben entgegen.</p>
-    </aside>;
-  }
-  return null;
-}
-
 export function DetailPage({ detail }: { detail: Detail }) {
   return (
     <>
       <DetailHero campaign={detail} section={detail.section} />
-      <FeatureRows title={detail.heading} intro={detail.intro} features={detail.features}><Terms detail={detail} /></FeatureRows>
+      <FeatureRows title={detail.heading} intro={detail.intro} features={detail.features}><ProductTerms detail={detail} /></FeatureRows>
       {detail.note && <aside className="risk-note wrap"><p>{detail.note}</p></aside>}
       <Related items={detail.related} />
       {detail === products.home || detail === products.personal ? null : <Closing />}
@@ -47,7 +33,7 @@ export function OverviewPage({ type }: { type: "banking" | "invest" | "life" }) 
       <FeatureRows title="Das Konto für jeden Tag." intro="Gehaltskonto, Karten und gemeinsame Ausgaben bilden den Kern von Peoples Everyday." features={[
         { title: "Zahlen & überweisen", text: "Nutze Debitkarte, Wallet und Echtzeitüberweisungen und verwalte deine Karte unterwegs." },
         { title: "Planen & sparen", text: "Mach deine Ausgaben sichtbar und leg mit automatischen Regeln etwas zur Seite." },
-        { title: "Gemeinsam & persönlich", text: "Teile laufende Kosten im Gemeinschaftskonto. Nutze als Mitglied zusätzliche Gehaltsvorteile im Modell." },
+        { title: "Gemeinsam & persönlich", text: "Teile laufende Kosten im Gemeinschaftskonto. Nutze als Mitglied das zusätzliche Vorteilsbudget mit deinem Gehaltskonto." },
       ]} />
       <Related items={[campaigns.everyday.action, { label: "Flexible Rücklagen", href: links.cash }, { label: "Familienfinanzen", href: links.family }]} />
       <Closing />
@@ -88,7 +74,7 @@ export function OverviewPage({ type }: { type: "banking" | "invest" | "life" }) 
 
 const membershipHero: Campaign = {
   ...campaigns.membership, title: "Andere haben Kunden. Wir haben Teilhaber.", image: "membership",
-  text: "Mit einem Geschäftsanteil wirst du im Modell Teil der Genossenschaft. Du entscheidest mit und bekommst Zugang zu Vorteilen für deinen Alltag und deine Zukunft.",
+  text: "Mit einem Geschäftsanteil wirst du Teil der Genossenschaft. Du entscheidest mit und bekommst Zugang zu Vorteilen für deinen Alltag und deine Zukunft.",
   action: { label: "Beteiligungsstufen ansehen", href: "#beteiligung" },
 };
 
@@ -99,23 +85,37 @@ export function MembershipPage() {
       <FeatureRows title="Deine Bank gehört dir mit." intro="Du bestimmst, wie du mitmachst. Mitgliedschaft, Höhe der Beteiligung und Hauptbankverbindung spielen unterschiedliche Rollen." features={[
         { title: "Membership · Mitglied werden", text: "Ein Geschäftsanteil öffnet den Zugang zu Mitbestimmung, Mitgliedervorteilen und exklusiven Produkten wie Peoples Home. Über Finanzierungen entscheidet die individuelle Kreditwürdigkeitsprüfung." },
         { title: "Ownership · Beteiligung ausbauen", text: "Du kannst weitere Geschäftsanteile zeichnen. Das verändert deine Beteiligungsstufe und ihre Vorteile. Jedes Mitglied hat eine Stimme, unabhängig von der Anzahl seiner Anteile." },
-        { title: "Main Banking · Everyday aktiv nutzen", text: "Wenn dein Gehalt regelmäßig auf Everyday eingeht und du das Konto als Hauptbankverbindung nutzt, können zusätzliche Vorteile in jeder Beteiligungsstufe hinzukommen." },
+        { title: "Main Banking · Everyday als Gehaltskonto", text: `Du erhältst ${euro(salaryBudgetBonus)} zusätzliches Vorteilsbudget pro Kalenderjahr in jeder Stufe, wenn in den letzten drei Kalendermonaten jeweils mindestens ${euro(productTerms.everyday.salaryThreshold)} Gehalt auf Everyday eingegangen sind.` },
       ]} />
       <section className="tiers-section theme--forest" id="beteiligung">
         <div className="wrap">
-          <div className="editorial-intro"><h2>Dein Anteil. Deine Stufe.</h2><p>Jeder Geschäftsanteil entspricht im Modell {euro(sharePrice)} Geschäftsguthaben. Die Stufen ergeben sich aus deiner Beteiligung.</p></div>
+          <div className="editorial-intro"><h2>Dein Anteil. Deine Stufe.</h2><p>Ein Geschäftsanteil entspricht {euro(sharePrice)} Geschäftsguthaben. Deine Stufe richtet sich nach der Anzahl deiner Anteile.</p></div>
           <div className="tier-grid">
             {tiers.map(tier => <article key={tier.name}>
               <h3>{tier.name}</h3>
               <p className="tier-price">{euro(tier.shares * sharePrice)}</p>
-              <p>{tier.shares} {tier.shares === 1 ? "Geschäftsanteil" : "Geschäftsanteile"}</p>
-              <ul>{[...tier.benefits, `${euro(tier.budget)} beispielhaftes Jahresvorteilsbudget`].map(value => <li key={value}>{value}</li>)}</ul>
+              <p>Ab {tier.shares} {tier.shares === 1 ? "Geschäftsanteil" : "Geschäftsanteilen"}</p>
+              <ul>
+                <li>{euro(tier.budget)} Vorteilsbudget pro Kalenderjahr</li>
+                <li>{percent(cashRate(tier), 2)} p. a. variabel auf Peoples Cash bis {euro(productTerms.cash.interestLimit)}</li>
+                <li>{tier.freeOrdersPerMonth > 0
+                  ? `Invest Direct: ${tier.freeOrdersPerMonth} Orders pro Monat für ${euro(0)}, danach ${euro(tier.directOrderFee)} je Order`
+                  : `Invest Direct: ${euro(tier.directOrderFee)} pro Einzelorder`}</li>
+                <li>Zugang zur Baufinanzierung und zu Mitgliederveranstaltungen</li>
+                {tier.accountService && <li>{tier.accountService}</li>}
+              </ul>
             </article>)}
           </div>
           <p className="tier-risk"><strong>Ein Mitglied, eine Stimme.</strong> Geschäftsanteile sind risikotragendes Kapital. Sie sind keine Einlagen, unterliegen keiner gesetzlichen Einlagensicherung und sind nicht jederzeit verfügbar. Der Rückzahlungsbetrag kann geringer sein als deine Einzahlungen. Eine Dividende ist möglich und hängt vom Ergebnis und vom Beschluss der Genossenschaft ab. Die Stufen sind keine kostenpflichtigen Abonnements.</p>
         </div>
       </section>
-      <FeatureRows title="Vorteile, die mit deinem Leben gehen." intro="Gemeinsame Kaufkraft könnte es ermöglichen, mit Partnern bessere Konditionen auszuhandeln. Das Modell zeigt, wie daraus ein individuelles Vorteilsangebot entsteht." features={membershipBenefits} />
+      <FeatureRows title="Vorteile, die mit deinem Leben gehen." intro="Du setzt dein Jahresbudget für die Leistungen ein, die du nutzt. Für jeden gewählten Vorteil bekommst du gegen Beleg bis zum angegebenen Betrag erstattet." features={[
+        { title: "Financial Benefits", text: "Vergleiche die Konditionen für Peoples Cash und Invest Direct in den Beteiligungsstufen. Alle Mitglieder haben Zugang zu Peoples Home und erhalten mit Everyday als Gehaltskonto ein zusätzliches Vorteilsbudget." },
+        { title: "Everyday Benefits", text: `Setze bis zu ${euro(perks.mobility.cost)} für Bahn oder Leihrad, bis zu ${euro(perks.sport.cost)} für Sport und bis zu ${euro(perks.carsharing.cost)} für Carsharing ein.` },
+        { title: "Life Benefits", text: `Nutze bis zu ${euro(perks.family.cost)} für Familie und Kultur, bis zu ${euro(perks.travel.cost)} für Gepäck und Sitzplatzreservierungen und bis zu ${euro(perks.stay.cost)} für Übernachtungen.` },
+        { title: "Community", text: `Mitgliederveranstaltungen und Finanzworkshops stehen allen Stufen offen. Für Finanzkurse und Fachbücher kannst du bis zu ${euro(perks.learning.cost)} aus deinem Vorteilsbudget einsetzen.` },
+        { title: "Ownership", text: "Du hast eine Stimme bei der Mitgliederversammlung und kannst bei entsprechendem Beschluss eine Dividende auf dein Geschäftsguthaben erhalten." },
+      ]} />
       <div className="tools-wrap wrap"><OwnershipTool /><BenefitTool /></div>
       <Related items={[{ label: "Gehaltskonto und Hauptbankverbindung", href: links.everyday }, { label: "Exklusive Baufinanzierung kennenlernen", href: links.home }, { label: "Mitgliedschaft in der Produktdemo ansehen", href: links.open }]} />
       <Closing theme="forest" />
@@ -131,8 +131,8 @@ export function AboutPage() {
         text: "Wir machen mehr aus deinem finanziellen Leben. Digital. Persönlich. Gemeinsam.",
         action: { label: "So funktioniert Teilhabe", href: links.membership },
       }} />
-      <FeatureRows title="Wofür The Peoples Bank steht." intro="The Peoples Bank ist das fiktive Modell einer modernen deutschen Genossenschaftsbank. Wir denken Bankgeschäfte vom Alltag aus und entwickeln Angebote für Menschen, deren finanzielle Pläne sich verändern." features={[
-        { title: "Einfach und digital", text: "Everyday ist der Einstieg. Gehalt, Rücklagen und Anlageoptionen greifen ineinander. Die Website und das Banking sollen verständlich, direkt und selbstbestimmt nutzbar sein." },
+      <FeatureRows title="Wofür The Peoples Bank steht." intro="The Peoples Bank verbindet die Leistungen einer digitalen Privatkundenbank mit dem genossenschaftlichen Prinzip. Wir entwickeln Angebote für Menschen, deren finanzielle Pläne sich verändern." features={[
+        { title: "Einfach und digital", text: "Everyday ist der Einstieg. Gehalt, Rücklagen und Anlageoptionen greifen ineinander. Du kannst deine Finanzen selbst verwalten und bei größeren Entscheidungen Beratung hinzunehmen." },
         { title: "Persönlich nach Bedarf", text: "Ob du selbst investieren oder wichtige Entscheidungen gemeinsam vorbereiten willst, bestimmst du. Digitale Übersicht gehört zu beiden Wegen." },
         { title: "Wirtschaftlich gemeinsam", text: "Mitglieder beteiligen sich am Geschäftsguthaben, erhalten eine Stimme und können Vorteile nutzen. Die Hauptbankverbindung schafft zusätzlichen Nutzen im Alltag." },
         { title: "Mutig und nahbar", text: "Wir sprechen dich direkt an. Wir zeigen finanzielle Themen an Situationen aus dem Leben und erklären Risiken und Voraussetzungen dort, wo sie für deine Entscheidung wichtig sind." },
@@ -157,18 +157,18 @@ function SimplePage({ label, title, lead, children }: { label: string; title: st
 
 export function HelpPage() {
   return (
-    <SimplePage label="Hilfe & Kontakt" title="Wie können wir dir helfen?" lead="Hier findest du Antworten zur Demo und siehst, wie ein persönliches Gespräch aussehen könnte.">
+    <SimplePage label="Hilfe & Kontakt" title="Wie können wir dir helfen?" lead="Hier findest du Antworten zu Konto, Mitgliedschaft, Anlageberatung und Finanzierung.">
       <div className="help-jumps"><TextLink action={{ label: "Anlageberatung", href: "#beratung" }} /><TextLink action={{ label: "Finanzierungsgespräch", href: "#finanzierung" }} /></div>
       <section className="faq">
         <h2>Häufige Fragen</h2>
         <details><summary>Kann ich ein echtes Konto eröffnen?</summary><p>Du kannst den Ablauf mit Beispieldaten ansehen. The Peoples Bank ist fiktiv und eröffnet keine Konten. <a href={path(links.open)}>Kontoeröffnung ausprobieren</a></p></details>
-        <details><summary>Brauche ich eine Membership für Everyday?</summary><p>Everyday ist im Modell auch ohne Mitgliedschaft verfügbar. Baufinanzierungen setzen die Mitgliedschaft voraus.</p></details>
+        <details><summary>Brauche ich eine Membership für Everyday?</summary><p>Everyday steht dir auch ohne Mitgliedschaft offen. Baufinanzierungen setzen die Mitgliedschaft voraus.</p></details>
         <details><summary>Habe ich mit mehr Anteilen mehr Stimmen?</summary><p>Jedes Mitglied hat genau eine Stimme. Die Anzahl der Anteile bestimmt die Beteiligung und kann Vorteile beeinflussen.</p></details>
         <details><summary>Wie hängen Peoples Cash und mein Depot zusammen?</summary><p>Wenn dein Depot verknüpft ist, laufen Geldbewegungen aus Wertpapierkäufen und -verkäufen über Peoples Cash. <a href={path(links.cash)}>Peoples Cash im Detail</a></p></details>
         <details><summary>Gibt es einen Bank-Support für Notfälle?</summary><p>Dieses Projekt betreibt keinen Bank-Support. Wenn es um ein echtes Konto oder eine Karte geht, nutze den offiziellen Kontakt deiner Bank.</p></details>
       </section>
-      <section className="service-block theme--lavender" id="beratung"><h2>So kann Anlageberatung ablaufen.</h2><p>Im Beispielgespräch würdet ihr zuerst Ziele, Zeithorizont und Rücklagen besprechen. Dann könntet ihr verschiedene Anlagemöglichkeiten, Chancen, Risiken und Kosten einordnen. In dieser Demo kannst du keinen Termin buchen.</p><TextLink action={{ label: "Invest Personal ansehen", href: links.personal }} /></section>
-      <section className="service-block theme--peach" id="finanzierung"><h2>So bereitest du dein Wohnprojekt vor.</h2><p>Notiere dein Vorhaben, den Kostenrahmen und das verfügbare Eigenkapital für dich. Im Modell ist eine Mitgliedschaft die erste Voraussetzung. Eine Finanzierungszusage setzt eine individuelle Kreditwürdigkeitsprüfung voraus. Über diese Website gehen keine Finanzierungsanträge ein.</p><TextLink action={{ label: "Peoples Home ansehen", href: links.home }} /></section>
+      <section className="service-block theme--lavender" id="beratung"><h2>Dein erstes Anlagegespräch.</h2><p>Ihr besprecht zuerst Ziele, Zeithorizont und Rücklagen. Dann ordnet ihr Anlagemöglichkeiten, Chancen, Risiken und Kosten ein.</p><TextLink action={{ label: "Invest Personal ansehen", href: links.personal }} /></section>
+      <section className="service-block theme--peach" id="finanzierung"><h2>So bereitest du dein Wohnprojekt vor.</h2><p>Notiere dein Vorhaben, den Kostenrahmen und das verfügbare Eigenkapital für dich. Für Peoples Home brauchst du mindestens einen Geschäftsanteil. Eine Finanzierungszusage setzt eine individuelle Kreditwürdigkeitsprüfung voraus.</p><TextLink action={{ label: "Peoples Home ansehen", href: links.home }} /></section>
       <TextLink action={{ label: "Kontakt zum Website-Projekt", href: links.legal + "#projektkontakt" }} />
     </SimplePage>
   );
@@ -191,7 +191,7 @@ export function LegalPage({ type }: { type: "legal" | "privacy" }) {
     <SimplePage label="Impressum" title="Über dieses Projekt." lead="The Peoples Bank ist eine fiktive Demonstrationsbank. Diese Website stellt ein Marken- und Produktkonzept vor.">
       <div className="prose-flow">
         <h2>Projektstatus</h2>
-        <p>Die Website zeigt Modellprodukte. Über sie werden keine Bankgeschäfte abgewickelt, keine Kundengelder entgegengenommen und keine Verträge abgeschlossen. Angaben zu Zinsen, Preisen und Vorteilen sind unverbindliche Beispiele.</p>
+        <p>Zinsen, Preise und Vorteile sind fest definierte Konditionen des fiktiven Angebots. Über diese Website werden keine Bankgeschäfte abgewickelt, keine Kundengelder entgegengenommen und keine Verträge abgeschlossen.</p>
         <h2>Marken und Referenzen</h2>
         <p>Erwähnte Wallet- und Depotnamen erklären konzeptionelle Funktionen. Sie stehen nicht für Kooperationen mit The Peoples Bank.</p>
         <h2 id="projektkontakt">Projektkontakt</h2>

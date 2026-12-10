@@ -27,7 +27,7 @@ Der vollständige Check baut das Projekt, prüft TypeScript und führt die Rechn
 ## Architektur
 
 - **Build** · Next.js App Router, React, TypeScript und statischer Export. Jede der 21 öffentlichen Seiten liegt als eigenständiges HTML vor.
-- **Inhalte** · `lib/content.ts` definiert Produkte, Lebenswelten und Kampagnen. `lib/routes.ts` verbindet sie mit stabilen URLs. `lib/membership.mjs` enthält Rechnerlogik und illustrative Konditionen.
+- **Inhalte** · `lib/content.ts` definiert Produkte, Lebenswelten und Kampagnen. `lib/routes.ts` verbindet sie mit stabilen URLs. `lib/terms.mjs` enthält die Produktkonditionen. `lib/membership.mjs` enthält Beteiligungsstufen, Vorteilsbeträge und Rechnerlogik.
 - **Interaktivität** · Browserseitige React-Komponenten für Anteilsplanung, Vorteilsbudget, Kontoeröffnung und Login. Menü und FAQ verwenden native HTML-Elemente.
 - **Design** · Eigene CSS-Design-Tokens, lokal gehostete Schriftdateien und responsive WebP-Motive.
 - **SEO** · Semantische Inhalte, Canonical und Open Graph je Seite, JSON-LD, Sitemap, Robots und öffentlich erreichbare Medien. Der Einstieg für Supernara ist die öffentliche Startseite oder Sitemap.

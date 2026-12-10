@@ -4,14 +4,14 @@
 
 Die öffentliche Membership-Seite unter `/membership/` vermittelt drei Dimensionen. Membership eröffnet den Zugang ab einem Anteil. Ownership beschreibt die Höhe des Geschäftsguthabens. Main Banking ergänzt auf jeder Stufe Vorteile bei aktiver Gehaltskontoverbindung.
 
-## Illustrative Stufen
+## Stufen und Konditionen
 
-- **Member** · Ein Anteil und 100 € Geschäftsguthaben. Exklusive Produkte, Vorteile, Partnerangebote, Events, Mitbestimmung und mögliche Dividende.
-- **Member+** · Zehn Anteile und 1.000 € Geschäftsguthaben. Zusätzlich Guthabenzins- und Depotvorteile, höheres Vorteilsbudget und Premium-Bankingleistungen.
-- **Signature** · 50 Anteile und 5.000 € Geschäftsguthaben. Weitere Modellvorteile, Reise- und Lifestyle-Leistungen sowie Premium-Service.
-- **Hauptbankverbindung** · Modellhafter Aufschlag zum jährlichen Budget unabhängig von der Beteiligungsstufe.
+- **Member** · Ab einem Anteil zu 100 €. 60 € Jahresbudget und 2,00 % p. a. variabel auf Peoples Cash. Eine Einzelorder über Invest Direct kostet 1 €.
+- **Member+** · Ab zehn Anteilen und 1.000 € Geschäftsguthaben. 150 € Jahresbudget, 2,15 % p. a. variabel auf Peoples Cash, 0,50 € pro Einzelorder und ein jährlicher Finanzcheck von 30 Minuten.
+- **Signature** · Ab 50 Anteilen und 5.000 € Geschäftsguthaben. 350 € Jahresbudget, 2,30 % p. a. variabel auf Peoples Cash und fünf Einzelorders kostenlos pro Kalendermonat, danach 0,50 € pro Einzelorder. Jährlicher Finanzcheck und Rückruf bis zum nächsten Bankarbeitstag.
+- **Hauptbankverbindung** · In jeder Stufe 30 € zusätzliches Vorteilsbudget pro Kalenderjahr, wenn in den letzten drei Kalendermonaten jeweils mindestens 1.000 € Gehalt auf Everyday eingegangen sind.
 
-Financial Benefits, Everyday Benefits, Life Benefits, Community und Ownership gliedern die Vorteile. Ein erweitertes Partnernetz und gemeinsame Einkaufskonditionen sind Modellideen.
+Alle Cash-Zinssätze gelten für Guthaben bis 50.000 €. Alle Stufen haben Zugang zu Peoples Home und zu Mitgliederveranstaltungen. Je gewähltem Vorteil ist einmal im Kalenderjahr eine Erstattung gegen Beleg möglich. Höchstbeträge in Euro: Bahn und Leihrad 25, Sport 35, Familie und Kultur 40, Gepäck und Sitzplatzreservierungen 70, Übernachtungen 100, Finanzbildung 45, Carsharing 65. Das Budget verfällt zum Jahresende. Es ist nicht auszahlbar.
 
 ## Beteiligung und Risiko
 
@@ -21,4 +21,4 @@ Eine Stimme pro Mitglied. Mehr Anteile erhöhen die Beteiligung und verändern u
 
 Der Membership Builder ermittelt fehlende Anteile mal Anteilspreis, zieht vorhandene und zur Beteiligung vorgesehene Dividenden ab und teilt den Rest durch die separate Monatsrücklage. Teilmonate werden aufgerundet. Bei Rücklage null und positiver Finanzierungslücke erscheint keine Laufzeitschätzung. Der Anteilserwerb ist ein eigener Vorgang mit Zustimmung der Genossenschaft.
 
-Das Vorteilsbudget kombiniert Beteiligungsstufe und optionalen Gehaltsvorteil. Nutzer können mögliche Leistungen auswählen und sehen Restbudget oder Überschreitung. Die Ergebnisse werden im Browser berechnet.
+Das Vorteilsbudget kombiniert Beteiligungsstufe und optionalen Gehaltsvorteil. Nutzer können die definierten Leistungen auswählen und sehen Restbudget oder Überschreitung. Die Ergebnisse werden im Browser berechnet.

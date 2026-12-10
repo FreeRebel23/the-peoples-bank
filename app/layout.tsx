@@ -17,7 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     name,
     url: absolute("/"),
     inLanguage: "de-DE",
-    description: "Öffentliches Demo-Projekt einer fiktiven digitalen deutschen Genossenschaftsbank.",
+    description: "Digitales Banking, Geldanlage, Wohnen und genossenschaftliche Mitgliedschaft.",
   };
   return (
     <html lang="de">

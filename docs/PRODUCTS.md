@@ -4,38 +4,38 @@
 
 **Peoples Everyday** · `/banking/peoples-everyday/`
 
-Digitales Gehaltskonto. Debitkarte, Apple Pay, Google Pay, Echtzeitüberweisungen, Kartenverwaltung, Finanzübersicht, automatische Sparregeln und separates Gemeinschaftskonto. Beispielmodell mit wirtschaftlichem Vorteil bei regelmäßigem Gehaltseingang. Die Mitgliedschaft ist optional und kann das Vorteilsbudget ergänzen.
+Digitales Gehaltskonto. Debitkarte, Apple Pay, Google Pay, Echtzeitüberweisungen, Kartenverwaltung, Finanzübersicht, automatische Sparregeln und separates Gemeinschaftskonto. 0 € Kontoführung ab 1.000 € monatlichem Gehalt, sonst 4,90 € im Monat. Eine Debitkarte pro Kontoinhaber und ein Gemeinschaftskonto sind inklusive. Mitglieder mit qualifiziertem Gehaltseingang erhalten 30 € zusätzliches Jahresvorteilsbudget.
 
 ## Invest & Save
 
 **Peoples Cash** · `/invest-save/peoples-cash/`
 
-Verzinstes flexibles Guthaben. Technisch ein Girokonto, das bei Depotverknüpfung als Verrechnungskonto für Käufe und Verkäufe dient. Für Selbstentscheider und Beratungskunden verfügbar. Variabler Beispielzins und Bruttorechenbeispiel stehen auf der Detailseite.
+Verzinstes flexibles Guthaben. Technisch ein Girokonto, das bei Depotverknüpfung als Verrechnungskonto für Käufe und Verkäufe dient. Für Selbstentscheider und Beratungskunden verfügbar. 2,00 % p. a. variabel auf Guthaben bis 50.000 €, 2,15 % für Member+ und 2,30 % für Signature. Kontoführung für 0 €.
 
 **Peoples Invest Direct** · `/invest-save/peoples-invest-direct/`
 
-Digitales Selbstentscheider-Depot nach dem Konzept von meinDepot neo. Aktien, ETFs, Fonds, Sparpläne, Peoples Cash und transparente Kosten. Der Kunde entscheidet über seine Anlagen. Die Detailseite erläutert mögliche Verluste.
+Digitales Selbstentscheider-Depot nach dem Konzept von meinDepot neo. Aktien, ETFs, Fonds, Sparpläne und Peoples Cash. Depotführung für 0 €, Einzelorder für 1 €, Sparpläne ohne Ausführungsentgelt ab 10 € monatlich. Mitgliederrabatte ab Member+. Der Kunde entscheidet über seine Anlagen. Die Detailseite erläutert mögliche Verluste.
 
 **Peoples Invest Personal** · `/invest-save/peoples-invest-personal/`
 
-Anlageberatung, Vermögensaufbau, Altersvorsorge, digitale Betreuung und Peoples Cash. UnionDepot Komfort ist eine konzeptionelle technische Referenz. Weder das Depot noch eine Beratung werden über die Website tatsächlich angeboten.
+Anlageberatung, Vermögensaufbau, Altersvorsorge, digitale Betreuung und Peoples Cash. Das 30-minütige Erstgespräch kostet 0 €. Das Depotentgelt beträgt 0,60 % p. a., berechnet quartalsweise mit 0,15 % auf den Depotwert zum Quartalsende. Produktkosten fallen separat an. UnionDepot Komfort ist eine konzeptionelle technische Referenz. Weder das Depot noch eine Beratung werden über die Website tatsächlich angeboten.
 
 ## Home
 
 **Peoples Home** · `/home/`
 
-Immobilienkauf, Neubau, Anschlussfinanzierung, Modernisierung und energetische Sanierung. Baufinanzierung ausschließlich für Mitglieder. Ein Geschäftsanteil genügt grundsätzlich für den Zugang. Eine mögliche Kreditvergabe hängt von der individuellen Kreditwürdigkeitsprüfung ab.
+Immobilienkauf, Neubau, Anschlussfinanzierung, Modernisierung und energetische Sanierung. Baufinanzierung ausschließlich für Mitglieder. Ein Geschäftsanteil genügt grundsätzlich für den Zugang. Erstgespräch mit 30 Minuten für 0 €. Für Kauf, Neubau und Anschlussfinanzierung stehen Zinsbindungen von 10, 15 und 20 Jahren zur Wahl, mit jährlicher Sondertilgung bis 5 % der ursprünglichen Darlehenssumme. Zinssatz und Kreditentscheidung hängen vom individuellen Vorhaben und der Kreditwürdigkeitsprüfung ab.
 
 ## Life
 
 **Peoples Kids** · `/life/peoples-kids/`
 
-Kinderkonto, JuniorDepot, Sparziele, Finanzbildung und langfristige Sparpläne. Für Familien, die finanzielle Selbstständigkeit und Vermögensaufbau fördern wollen.
+Kinderkonto, JuniorDepot, Sparziele, Finanzbildung und langfristige Sparpläne. Kinderkonto ab sieben Jahren und JuniorDepot ab der Geburt für 0 €. ETF-Sparpläne ab 10 € monatlich ohne Ausführungsentgelt. Produktkosten fallen separat an.
 
 **Peoples Future** · `/life/peoples-future/`
 
-Planung für Ruhestand, Vorsorge, langfristigen Vermögensaufbau, Vermögensstrukturierung und Vermögensübergang. Verbindet Rahmenplanung und persönliche Beratung.
+Planung für Ruhestand, Vorsorge, langfristigen Vermögensaufbau, Vermögensstrukturierung und Vermögensübergang. 60-minütiges Vorsorgegespräch für 0 €. Für ein anschließendes Depot mit Beratung gelten die Konditionen von Invest Personal.
 
 ## Modellkonditionen
 
-`lib/membership.mjs` definiert Zins, Gehaltsschwelle, Kontoführungsentgelt, Geschäftsguthaben und Vorteilsbudgets. `lib/format.ts` formatiert Beträge und Zinssätze für den deutschen Markt. Die angezeigten Modellwerte sind unverbindlich.
+`lib/terms.mjs` enthält die Produktkonditionen. `lib/membership.mjs` ergänzt Beteiligungsstufen und Erstattungsbeträge. `lib/format.ts` formatiert die Angaben. Diese Konditionen gehören zum fiktiven Bankangebot.

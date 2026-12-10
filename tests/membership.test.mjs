@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { calculateBudget, calculateOwnership, salaryBudgetBonus, sharePrice, tiers } from "../lib/membership.mjs";
+import { calculateBudget, calculateOwnership, perks, salaryBudgetBonus, sharePrice, tiers } from "../lib/membership.mjs";
+import { cashRate } from "../lib/terms.mjs";
 
 test("Membership Builder rounds a partial month upwards", () => {
   assert.deepEqual(calculateOwnership({ current: 1, goal: 10, monthly: 75, dividends: 0 }),
@@ -30,6 +31,15 @@ test("Benefit choices can go over budget and a duplicate selection is counted on
   assert.deepEqual(calculateBudget(0, true, ["travel"]), { budget: 90, used: 70, remaining: 20 });
 });
 
-test("Illustrative ownership tiers match the stated model", () => {
+test("Ownership tiers match the product conditions", () => {
   assert.deepEqual(tiers.map(tier => tier.shares * sharePrice), [100, 1000, 5000]);
+});
+
+test("Each ownership tier has its stated interest rate and direct order entitlement", () => {
+  assert.deepEqual(tiers.map(cashRate), [2, 2.15, 2.3]);
+  assert.deepEqual(tiers.map(tier => [tier.directOrderFee, tier.freeOrdersPerMonth]), [[1, 0], [0.5, 0], [0.5, 5]]);
+});
+
+test("Signature with the salary benefit can use its full budget across the offered benefits", () => {
+  assert.equal(calculateBudget(2, true, Object.keys(perks)).remaining, 0);
 });

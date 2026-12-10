@@ -83,7 +83,7 @@ export function Footer() {
           ))}
         </div>
         <div className="footer-bottom">
-          <p>© The Peoples Bank · Fiktives Bankkonzept. Produkte und Konditionen zu Demozwecken.</p>
+          <p>© The Peoples Bank · Fiktive Bankdemo.</p>
           <div><a href={path(links.legal)}>Impressum</a><a href={path(links.privacy)}>Datenschutz</a></div>
         </div>
       </div>

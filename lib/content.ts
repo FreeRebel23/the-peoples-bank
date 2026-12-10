@@ -11,7 +11,6 @@ export type Detail = Campaign & {
   section: string; description: string; heading: string; intro: string;
   features: Feature[]; note?: string; related: Action[];
 };
-
 export const campaigns = {
   everyday: {
     label: "Peoples Everyday", title: "Dein Gehalt kann mehr.", image: "everyday", theme: "lavender",
@@ -40,15 +39,15 @@ export const products: Record<string, Detail> = {
     ...campaigns.everyday, section: "Banking",
     description: "Peoples Everyday ist das digitale Gehaltskonto mit Debitkarte, Echtzeitüberweisungen, Sparregeln und optionalem Gemeinschaftskonto.",
     text: "Dein Gehalt kommt an. Du entscheidest, was daraus wird. Mit App, Debitkarte und smarter Übersicht hast du deinen finanziellen Alltag in der Hand.",
-    action: { label: "Kontoeröffnung ausprobieren", href: links.open },
+    action: { label: "Konto eröffnen", href: links.open },
     heading: "Dein Alltag. Ein Konto.",
-    intro: "Mach Everyday zu deinem Hauptkonto. Wenn regelmäßig Gehalt eingeht, greifen die Vorteile des Gehaltsmodells. Als Mitglied kannst du zusätzlich Vorteile aus Hauptbankverbindung und Beteiligung kombinieren.",
+    intro: "Mach Everyday zu deinem Hauptkonto. Nutze dein Gehalt für Fixkosten, Sparziele und gemeinsame Ausgaben. Als Mitglied erhältst du mit regelmäßigem Gehaltseingang ein zusätzliches Vorteilsbudget.",
     features: [
       { title: "Zahlen, wie du willst", text: "Mit der Debitkarte, Apple Pay oder Google Pay bezahlst du online und unterwegs. In der App passt du Kartenlimits an und sperrst deine Karte bei Bedarf." },
       { title: "Geld in Echtzeit", text: "Überweise in Echtzeit, richte Daueraufträge ein und sieh Einnahmen, Fixkosten und Ausgaben in deiner Finanzübersicht." },
       { title: "Sparen, wenn es passt", text: "Lege nach Gehaltseingang automatisch etwas für Rücklagen zurück oder runde Kartenzahlungen auf. Du behältst die Kontrolle über deine Sparregeln." },
       { title: "Gemeinsam haushalten", text: "Ein separates Gemeinschaftskonto hält Miete, Einkäufe und Familienausgaben übersichtlich. Dein persönliches Konto bleibt daneben bestehen." },
-      { title: "Digital starten", text: "Die konzipierte Kontoeröffnung ist vollständig digital. Die öffentliche Demo zeigt den Ablauf mit Beispieldaten." },
+      { title: "Digital starten", text: "Konto auswählen, Identität bestätigen und Karte in der App verwalten. Die Kontoeröffnung läuft digital." },
     ],
     related: [{ label: "Rücklagen mit Peoples Cash", href: links.cash }, { label: "Vorteile der Membership", href: links.membership }, { label: "Finanzen für Familien", href: links.family }],
   },
@@ -56,10 +55,10 @@ export const products: Record<string, Detail> = {
     label: "Peoples Cash", title: "Park dein Geld nicht. Lass es arbeiten.", image: "cash", theme: "peach", section: "Invest & Save",
     description: "Peoples Cash verbindet flexibles verzinstes Guthaben mit dem Depot. Entdecke das Giro- und Verrechnungskonto von The Peoples Bank.",
     text: "Halte deine Rücklagen flexibel und dein Geld für den nächsten Schritt bereit. Verzinstes Guthaben und Wertpapierabrechnung laufen über dasselbe Konto.",
-    action: { label: "Kontodemo ansehen", href: links.open }, heading: "Flexibel bleiben. Bereit sein.",
+    action: { label: "Peoples Cash eröffnen", href: links.open }, heading: "Flexibel bleiben. Bereit sein.",
     intro: "Peoples Cash fühlt sich im Alltag wie flexibles Tagesgeld an. In der Produktarchitektur ist es ein verzinstes Girokonto, das nach Depotverknüpfung als Verrechnungskonto dient.",
     features: [
-      { title: "Rücklagen verzinst halten", text: "Halte Geld für Ausgaben und Anlageideen bereit. Rechne im Beispiel mit einem variablen Jahreszins." },
+      { title: "Rücklagen verzinst halten", text: "Halte Geld für Ausgaben und Anlageideen bereit. Du erhältst variable Zinsen auf dein Guthaben. Member+ und Signature profitieren von höheren Zinssätzen." },
       { title: "Geld flexibel bewegen", text: "Verschiebe Geld zwischen deinem Everyday-Konto und Peoples Cash. Plane deine Rücklage und deinen nächsten Wertpapierkauf aus einem Guthaben." },
       { title: "Wertpapiere abrechnen", text: "Nach der Depotverknüpfung werden Käufe von hier bezahlt. Erlöse aus Verkäufen fließen zurück auf Peoples Cash." },
       { title: "Mit und ohne Beratung", text: "Peoples Cash ist mit Invest Direct und Invest Personal kombinierbar. Dein Guthaben bleibt vom Wertpapierbestand getrennt." },
@@ -70,12 +69,12 @@ export const products: Record<string, Detail> = {
     label: "Peoples Invest Direct", title: "Dein Geld. Deine Entscheidungen.", image: "direct", theme: "sage", section: "Invest & Save",
     description: "Mit Peoples Invest Direct investierst du selbstständig in Aktien, ETFs und Fonds. Mit digitalem Depot, Sparplänen und Peoples Cash.",
     text: "Du hast eigene Anlageideen? Handle Aktien, ETFs und Fonds, setze Sparpläne auf und triff deine Entscheidungen selbst.",
-    action: { label: "Depotdemo ansehen", href: links.open }, heading: "Ein Depot für deinen eigenen Plan.",
-    intro: "Invest Direct ist als digitales Selbstentscheider-Depot nach dem Konzept von meinDepot neo gedacht. Die Produktmarke und das digitale Erlebnis gehören zur fiktiven The Peoples Bank.",
+    action: { label: "Depot eröffnen", href: links.open }, heading: "Ein Depot für deinen eigenen Plan.",
+    intro: "Invest Direct ist dein Depot für selbstständige Anlageentscheidungen. Du kannst Sparpläne einrichten, Einzelorders aufgeben und dein Portfolio digital im Blick behalten.",
     features: [
       { title: "Dein Anlageuniversum", text: "Kombiniere Aktien, ETFs und Fonds. Mit Wertpapiersparplänen kannst du regelmäßig investieren und die Rate an deinen Alltag anpassen." },
-      { title: "Digitaler Depotstart", text: "Im Modell eröffnest du dein Depot digital. Peoples Cash hält das Guthaben für Käufe bereit und übernimmt die Verrechnung." },
-      { title: "Transparente Kosten", text: "Die Produktoberfläche soll Orderentgelt, laufende Produktkosten und gegebenenfalls Handelsplatzkosten vor der Order verständlich ausweisen." },
+      { title: "Digitaler Depotstart", text: "Du eröffnest dein Depot digital. Peoples Cash hält das Guthaben für Käufe bereit und übernimmt die Verrechnung." },
+      { title: "Transparente Kosten", text: "Vor deiner Order siehst du das Orderentgelt, laufende Produktkosten und eventuelle Fremdkosten. Member+ und Signature zahlen ein niedrigeres Orderentgelt." },
     ],
     note: "Wertpapiere können im Wert schwanken. Verluste bis zum Totalverlust sind je nach Produkt möglich. Vergangene Wertentwicklung sagt keine zukünftigen Erträge voraus.",
     related: [{ label: "Peoples Cash verstehen", href: links.cash }, { label: "Persönliche Anlageberatung", href: links.personal }, { label: "Investieren zum Berufseinstieg", href: links.young }],
@@ -84,27 +83,27 @@ export const products: Record<string, Detail> = {
     label: "Peoples Invest Personal", title: "Deine Zukunft verdient mehr als einen Algorithmus.", image: "personal", theme: "lavender", section: "Invest & Save",
     description: "Peoples Invest Personal verbindet digitale Betreuung mit persönlicher Anlageberatung, Vermögensplanung und Altersvorsorge.",
     text: "Sprich über deine Ziele, deine Rücklagen und dein Gefühl für Risiko. Entwickle daraus einen Anlageplan, den du verstehst und digital im Blick behältst.",
-    action: { label: "Beratungsdemo ansehen", href: links.help + "#beratung" }, heading: "Wir fangen mit deinen Zielen an.",
-    intro: "Technische Referenz für das Depotmodell ist das UnionDepot Komfort (UDK) von Union Investment. Das Referenzmodell begründet keine Partnerschaft.",
+    action: { label: "Ablauf der Beratung ansehen", href: links.help + "#beratung" }, heading: "Wir fangen mit deinen Zielen an.",
+    intro: "Im Erstgespräch klärst du, was du erreichen möchtest. Daraus entwickelst du mit deiner Beratung eine Anlagestrategie und entscheidest selbst, ob du sie mit einem Depot umsetzt.",
     features: [
-      { title: "Echte Zeit für deine Fragen", text: "Im Beratungskonzept klärt ihr Anlass, Zeithorizont, finanzielle Situation und Risikobereitschaft. Daraus entwickelt ihr eine individuelle Strategie." },
+      { title: "Echte Zeit für deine Fragen", text: "Im Gespräch klärt ihr Anlass, Zeithorizont, finanzielle Situation und Risikobereitschaft. Daraus entwickelt ihr eine individuelle Strategie." },
       { title: "Mehr als Wertpapiere", text: "Plane langfristigen Vermögensaufbau und Altersvorsorge gemeinsam. Bei wichtigen Veränderungen kannst du die Strategie neu ausrichten." },
-      { title: "Digital begleitet", text: "Peoples Cash ist für Rücklagen und Abrechnung mitgedacht. Du siehst deine Anlage im digitalen Bereich und kannst persönlich Rücksprache halten." },
+      { title: "Digital begleitet", text: "Über Peoples Cash hältst du Rücklagen bereit und rechnest Wertpapierkäufe und -verkäufe ab. Du siehst deine Anlage im digitalen Bereich und kannst persönlich Rücksprache halten." },
     ],
-    note: "Die Demo enthält keine individuelle Anlageberatung. Wertpapierkurse schwanken und Verluste sind möglich.",
+    note: "Wertpapierkurse schwanken. Du kannst einen Teil des investierten Geldes verlieren.",
     related: [{ label: "Ruhestand mit Peoples Future", href: links.future }, { label: "Selbst investieren", href: links.direct }],
   },
   home: {
     ...campaigns.home, section: "Home", title: "Mach’s zu deinem.",
-    description: "Peoples Home begleitet Mitglieder beim Kauf, Bau, Modernisieren und bei der Anschlussfinanzierung. Entdecke das Baufinanzierungsmodell.",
+    description: "Peoples Home begleitet Mitglieder beim Kauf, Bau, Modernisieren und bei der Anschlussfinanzierung. Ein Geschäftsanteil genügt für den Zugang.",
     text: "Dein erstes Zuhause. Mehr Platz. Weniger Energieverbrauch. Plane mit uns, was du aus deinen vier Wänden machen willst.",
-    action: { label: "Finanzierungsdemo ansehen", href: links.help + "#finanzierung" },
+    action: { label: "Finanzierungsgespräch vorbereiten", href: links.help + "#finanzierung" },
     heading: "Was hast du vor?",
-    intro: "Baufinanzierungen sind exklusiv für Mitglieder. Ein Geschäftsanteil genügt grundsätzlich für den Zugang. Ob und zu welchen Konditionen eine Finanzierung möglich wäre, hängt von der individuellen Kreditwürdigkeitsprüfung ab.",
+    intro: "Baufinanzierungen sind exklusiv für Mitglieder. Ein Geschäftsanteil genügt grundsätzlich für den Zugang. Dein Zinssatz und die Kreditentscheidung hängen unter anderem von deinem Eigenkapital, dem Objekt und deiner Kreditwürdigkeit ab.",
     features: [
       { title: "Kaufen oder neu bauen", text: "Plane Kaufpreis oder Baukosten, Nebenkosten, Eigenkapital und eine Monatsrate, die auch Spielraum für deinen Alltag lässt." },
       { title: "Anschlussfinanzierung", text: "Kläre vor Ablauf der Zinsbindung, wie viel Restschuld bleibt und welche Laufzeit und Tilgung zu deinen nächsten Jahren passen." },
-      { title: "Modernisieren und Energie sparen", text: "Ordne deine Vorhaben nach Kosten und Priorität. Im Beratungskonzept besprecht ihr, wie sich energetische Maßnahmen und mögliche Fördermittel einplanen lassen." },
+      { title: "Modernisieren und Energie sparen", text: "Ordne deine Vorhaben nach Kosten und Priorität. In der Beratung besprecht ihr, wie sich energetische Maßnahmen und mögliche Fördermittel einplanen lassen." },
     ],
     related: [{ label: "Mitglied werden verstehen", href: links.membership }, { label: "Wohnen und Familienfinanzen", href: links.family }, { label: "Modernisieren im Best Life", href: links.best }],
   },
@@ -115,7 +114,7 @@ export const products: Record<string, Detail> = {
     action: { label: "Das Familienangebot entdecken", href: links.family }, heading: "Geld verstehen lernt man beim Machen.",
     intro: "Mit einem Kinderkonto übt dein Kind, Geld einzuteilen. Ein JuniorDepot und langfristige Sparpläne können Vermögen für spätere Vorhaben aufbauen.",
     features: [
-      { title: "Kinderkonto und Sparziele", text: "Taschengeld eingehen lassen, ein Ziel aussuchen und selbst den Fortschritt sehen. Erziehungsberechtigte begleiten das Konto im vorgesehenen Rahmen." },
+      { title: "Kinderkonto und Sparziele", text: "Taschengeld eingehen lassen, ein Ziel aussuchen und selbst den Fortschritt sehen. Erziehungsberechtigte eröffnen das Kinderkonto und begleiten den Umgang mit Taschengeld und Sparzielen." },
       { title: "JuniorDepot", text: "Mit regelmäßigen Sparraten und einem langen Anlagehorizont kannst du den Vermögensaufbau unterstützen. Ein Depot auf den Namen des Kindes gehört dem Kind." },
       { title: "Gemeinsam über Geld reden", text: "Alltagsfragen zu Wünschen, Budgets und Risiken liefern mehr Gesprächsstoff als abstrakte Regeln." },
     ],
@@ -160,7 +159,7 @@ export const audiences: Record<string, Detail> = {
     features: [
       { title: "Gemeinsame Finanzen organisieren", text: "Nutze ein Gemeinschaftskonto für laufende Ausgaben und behalte getrennte Rücklagen für Notfälle. Klärt zusammen, welche Risiken ihr absichern wollt." },
       { title: "Für Kinder vorsorgen", text: "Mit Kinderkonto, Sparzielen und JuniorDepot kannst du finanzielle Bildung und langfristigen Vermögensaufbau verbinden." },
-      { title: "Platz für mehr", text: "Prüfe, wie ein Eigenheim in euer Budget passt. Peoples Home ist exklusiv für Mitglieder. Das Vorteilsbudget zeigt beispielhaft, wie ihr Familienangebote wählen könnt." },
+      { title: "Platz für mehr", text: "Prüfe, wie ein Eigenheim in euer Budget passt. Peoples Home ist exklusiv für Mitglieder. Über euer Vorteilsbudget könnt ihr auch Eintritt für Zoo, Museum oder Theater abrechnen." },
     ],
     related: [{ label: "Peoples Kids", href: links.kids }, { label: "Peoples Home", href: links.home }, { label: "Vorteile für Familien", href: links.membership + "#vorteilsbudget" }],
   },
@@ -172,17 +171,9 @@ export const audiences: Record<string, Detail> = {
     intro: "Best Life richtet sich an Menschen, die ihre Möglichkeiten für die nächsten Jahre bewusst gestalten. Das kann vor, während oder nach dem Berufsleben sein.",
     features: [
       { title: "Vorfreude in einen Plan verwandeln", text: "Plane verfügbare Mittel für Reisen, Hobbys und Alltag. Besprich mit Invest Personal, wie viel du investiert halten willst und welche Rücklage dir Sicherheit gibt." },
-      { title: "Dein Zuhause weiterdenken", text: "Plane ein energieeffizientes oder komfortableres Zuhause. Als Mitglied kannst du das Modernisierungskonzept von Peoples Home kennenlernen." },
+      { title: "Dein Zuhause weiterdenken", text: "Plane ein energieeffizientes oder komfortableres Zuhause. Als Mitglied kannst du deine Modernisierung mit Peoples Home finanzieren." },
       { title: "Weitergeben, was du aufgebaut hast", text: "Mit Peoples Future bereitest du Fragen zu Schenkungen, Erbe und Vermögensübergang für die Gespräche mit deiner Familie und Fachleuten vor." },
     ],
     related: [{ label: "Invest Personal", href: links.personal }, { label: "Modernisierung", href: links.home }, { label: "Peoples Future", href: links.future }],
   },
 };
-
-export const membershipBenefits: Feature[] = [
-  { title: "Financial Benefits", text: "Im Modell können Guthabenzinsboni, günstigere Bankleistungen, Depotvorteile und exklusive Produkte wie Peoples Home dazugehören." },
-  { title: "Everyday Benefits", text: "Wähle passende Vorteile rund um Mobilität, den gemeinsamen Einkauf, Fitness und Sport." },
-  { title: "Life Benefits", text: "Plane Vorteile für Familie, Reisen, Kultur und besondere Gelegenheiten mit einem persönlichen Jahresbudget." },
-  { title: "Community", text: "Triff andere Mitglieder bei Veranstaltungen, lerne mehr über Geld und profitiere perspektivisch von regionalen und überregionalen Partnerangeboten." },
-  { title: "Ownership", text: "Beteilige dich am Geschäftsguthaben, stimme mit und kannst bei entsprechendem Beschluss eine Dividende erhalten." },
-];

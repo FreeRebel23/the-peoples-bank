@@ -20,7 +20,7 @@ Die Homepage gewichtet Everyday und Invest & Save ungefähr zu je 30 Prozent, Wo
 - Selbstbewusst, modern, nahbar, intelligent, mutig und optimistisch. Frech in zugespitzten Kampagnenzeilen, präzise bei Konditionen.
 - Erst die Situation, dann die Leistung. „Dein Gehalt kann mehr.“ führt zu Funktionen für Bezahlen, Überblick und Rücklagen.
 - Bei Finanzierung, Anlagen und Anteilen erklärst du das jeweilige Risiko und die Voraussetzungen in verständlicher Nähe zum Angebot.
-- Demokonditionen werden ausdrücklich als Beispiel bezeichnet. Der Markenauftritt verwendet keine erfundene Zulassung, Zahlen zur Bankgröße, Kundenbewertungen oder Partnerverträge.
+- Preise, Zinsen und Vorteile sind konkret im Produktangebot beschrieben. Footer und Impressum kennzeichnen die Bank als fiktive Demo. Interaktive Abschlussstrecken geben sich als Demo zu erkennen. Der Markenauftritt verwendet keine erfundene Zulassung, Zahlen zur Bankgröße, Kundenbewertungen oder Partnerverträge.
 
 ## Öffentliche Quellen
 

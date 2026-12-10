@@ -49,7 +49,7 @@ test("Every public page has server-rendered German content and unique SEO metada
     const [title] = extract(html, /<title>(.*?)<\/title>/g);
     assert.ok(title && !titles.has(title), route);
     titles.add(title);
-    assert.match(html, /Fiktives Bankkonzept/, route);
+    assert.match(html, /Fiktive Bankdemo/, route);
   }
 });
 
@@ -92,4 +92,23 @@ test("Campaign claims, membership conditions and demo privacy are present in pub
   assert.match(membership, /keiner gesetzlichen Einlagensicherung/);
   assert.match(pages.get("/home/"), /Baufinanzierungen sind exklusiv für Mitglieder/);
   assert.doesNotMatch(pages.get("/login/") + pages.get("/konto-eroeffnen/"), /<(input|form)\b/);
+});
+
+test("Product pages display concrete conditions and keep demo labels out of the commercial copy", () => {
+  const conditions = [
+    ["/banking/peoples-everyday/", ["1.000", "4,90", "30 "]],
+    ["/invest-save/peoples-cash/", ["2,00", "2,15", "2,30", "50.000"]],
+    ["/invest-save/peoples-invest-direct/", ["0,50", "ersten 5 Einzelorders", "10 "]],
+    ["/invest-save/peoples-invest-personal/", ["30 Minuten Erstgespräch", "0,60", "0,15"]],
+    ["/home/", ["10, 15 und 20 Jahren", "Sondertilgungen bis zu 5"]],
+    ["/life/peoples-kids/", ["ab 7 Jahren", "ab der Geburt", "10 "]],
+    ["/life/peoples-future/", ["60 Minuten Vorsorgegespräch"]],
+    ["/membership/", ["60 ", "150 ", "350 ", "gegen Beleg", "Kalenderjahr"]],
+  ];
+  for (const [route, values] of conditions) {
+    const main = pages.get(route).match(/<main\b[^>]*>(.*?)<\/main>/s)[1].replace(/<!--.*?-->/g, "").replaceAll(" ", " ");
+    for (const value of values) assert.ok(main.includes(value), `${route} · ${value}`);
+    assert.doesNotMatch(main, /beispielhaft|Demo-Zins|Demo-Modell|im Modell|Beispielbudget/i, route);
+  }
+  assert.match(pages.get("/impressum/"), /keine Bankgeschäfte abgewickelt/);
 });

@@ -71,9 +71,12 @@ try:
     select_option("#membership-builder select", "50")
     assert "66 Monaten" in read("#membership-builder .tool-result")
     tap("#vorteilsbudget .benefit-choices label:last-child input")
-    assert "über dem Beispielbudget" in read("#vorteilsbudget .tool-result")
+    assert "über deinem Jahresbudget" in read("#vorteilsbudget .tool-result")
     tap("#vorteilsbudget .tool-fields input")
     assert "noch verfügbar" in read("#vorteilsbudget .tool-result")
+    select_option("#vorteilsbudget select", "2")
+    budget = read("#vorteilsbudget .tool-result").replace("\u00a0", " ")
+    assert "380 €" in budget, budget
 
     visit("konto-eroeffnen/")
     select_option(".demo-card select", "Invest Direct als Depot")
