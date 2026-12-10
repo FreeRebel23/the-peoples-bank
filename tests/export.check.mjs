@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
+import { resolve, extname } from "node:path";
+import { test } from "node:test";
+
+const root = resolve("out");
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const origin = new URL(process.env.NEXT_PUBLIC_SITE_ORIGIN || "http://localhost:3000").origin;
+const site = origin + base;
+const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
+const pages = new Map(await Promise.all(urls.map(async url => {
+  assert.ok(url.startsWith(site + "/"), url);
+  const route = url.slice(site.length);
+  return [route, await readFile(resolve(root, "." + route, "index.html"), "utf8")];
+})));
+const stripBase = pathname => {
+  assert.ok(pathname.startsWith(base + "/"), pathname);
+  return pathname.slice(base.length);
+};
+const extract = (text, pattern) => [...text.matchAll(pattern)].map(([, value]) => value);
+
+test("Sitemap includes every public route and robots references the same origin", async () => {
+  const expected = [
+    "/", "/banking/", "/banking/peoples-everyday/", "/invest-save/", "/invest-save/peoples-cash/",
+    "/invest-save/peoples-invest-direct/", "/invest-save/peoples-invest-personal/", "/home/",
+    "/life/", "/life/young-life/", "/life/family-life/", "/life/best-life/", "/life/peoples-kids/",
+    "/life/peoples-future/", "/membership/", "/ueber-uns/", "/hilfe/", "/login/", "/konto-eroeffnen/",
+    "/impressum/", "/datenschutz/",
+  ];
+  assert.equal(new Set(urls).size, urls.length);
+  assert.deepEqual([...pages.keys()].sort(), expected.sort());
+  const robots = await readFile(resolve(root, "robots.txt"), "utf8");
+  assert.match(robots, /User-Agent: \*/);
+  assert.ok(robots.includes(`Sitemap: ${site}/sitemap.xml`));
+  assert.equal((await readFile(resolve(root, "healthz"), "utf8")).trim(), "ok");
+});
+
+test("Every public page has server-rendered German content and unique SEO metadata", () => {
+  const titles = new Set();
+  for (const [route, html] of pages) {
+    assert.match(html, /<html lang="de">/, route);
+    assert.equal(extract(html, /(<h1(?:\s[^>]*)?>)/g).length, 1, route);
+    assert.match(html, /<main\b[^>]*\bid="inhalt"/, route);
+    assert.match(html, /<meta name="description" content=".{40,}?"\/>/, route);
+    assert.ok(html.includes(`<link rel="canonical" href="${site}${route}"`), route);
+    assert.match(html, /<meta property="og:image" content="https?:\/\/[^"]+\.webp"/, route);
+    assert.match(html, /application\/ld\+json/, route);
+    const [title] = extract(html, /<title>(.*?)<\/title>/g);
+    assert.ok(title && !titles.has(title), route);
+    titles.add(title);
+    assert.match(html, /Fiktives Bankkonzept/, route);
+  }
+});
+
+test("All internal links, fragments and responsive campaign images resolve from the export", async () => {
+  for (const [route, html] of pages) {
+    const anchors = extract(html, /<a\b[^>]*\bhref="([^"]+)"/g);
+    for (const target of anchors) {
+      const url = new URL(target.replaceAll("&amp;", "&"), site + route);
+      if (url.origin !== origin) continue;
+      const linkedRoute = stripBase(url.pathname);
+      if (extname(linkedRoute)) {
+        await stat(resolve(root, "." + linkedRoute));
+        continue;
+      }
+      const linkedPage = pages.get(linkedRoute);
+      assert.ok(linkedPage, `${route} → ${target}`);
+      if (url.hash) assert.ok(linkedPage.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `${route} → ${target}`);
+    }
+    const images = extract(html, /(<img\b[^>]+>)/g);
+    for (const tag of images) {
+      assert.match(tag, /alt="[^"]{12,}"/);
+      for (const src of extract(tag, /([^\s,="]+\.webp)/g)) {
+        await stat(resolve(root, "." + stripBase(src)));
+      }
+    }
+  }
+});
+
+test("Campaign claims, membership conditions and demo privacy are present in public HTML", () => {
+  const claims = [
+    "Dein Gehalt kann mehr.", "Dein Geld macht keine Pause.", "Park dein Geld nicht. Lass es arbeiten.",
+    "Dein Geld. Deine Entscheidungen.", "Miete war gestern.", "Große Pläne. Kleines Budget. Na und?",
+    "Kleine Menschen. Große Zukunft.", "Das Beste kommt noch.", "Warum nur Kunde sein?",
+    "Andere haben Kunden. Wir haben Teilhaber.",
+  ];
+  claims.forEach(claim => assert.ok([...pages.values()].some(html => html.includes(claim)), claim));
+  const membership = pages.get("/membership/");
+  assert.match(membership, /Ein Mitglied, eine Stimme/);
+  assert.match(membership, /risikotragendes Kapital/);
+  assert.match(membership, /keiner gesetzlichen Einlagensicherung/);
+  assert.match(pages.get("/home/"), /Baufinanzierungen sind exklusiv für Mitglieder/);
+  assert.doesNotMatch(pages.get("/login/") + pages.get("/konto-eroeffnen/"), /<(input|form)\b/);
+});

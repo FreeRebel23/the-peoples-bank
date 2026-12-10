@@ -1,0 +1,98 @@
+@font-face {
+  font-family: Manrope;
+  src: url("./fonts/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --forest: #173e34;
+  --forest-deep: #112e27;
+  --pine: #25564a;
+  --lime: #d5fa77;
+  --lime-hover: #c3ec5d;
+  --sage: #e4edda;
+  --lavender: #e8e1fa;
+  --peach: #f5e1ce;
+  --cream: #fafaf7;
+  --white: #fff;
+  --ink: #171c1b;
+  --muted: #46544c;
+  --line: #d1d8ce;
+  --light-line: #5a786b;
+  --light-copy: #e7f0e2;
+  --focus: #7a35bb;
+
+  --font-display: Manrope, "Arial", sans-serif;
+  --font-body: "DM Sans", "Arial", sans-serif;
+  --text-xs: .81rem;
+  --text-sm: .92rem;
+  --text-base: 1.05rem;
+  --text-md: 1.18rem;
+  --text-lede: clamp(1.13rem, 1.55vw, 1.48rem);
+  --text-subhead: clamp(1.38rem, 2.2vw, 2.15rem);
+  --text-section: clamp(2.42rem, 4.65vw, 4.6rem);
+  --text-detail: clamp(2.7rem, 5.3vw, 5.4rem);
+  --text-detail-long: clamp(2.45rem, 4.35vw, 4.7rem);
+  --text-hero-tablet: clamp(2.85rem, 6.45vw, 3.65rem);
+  --text-hero: clamp(3.65rem, 6.43vw, 6.65rem);
+  --line-body: 1.56;
+  --line-display: 1.03;
+  --line-tight: 1;
+  --tracking-display: -.068em;
+  --tracking-section: -.057em;
+  --line-button: 1.25;
+  --line-wordmark: .86;
+  --tracking-label: .035em;
+  --weight-medium: 500;
+  --weight-strong: 650;
+  --weight-display: 790;
+
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: .75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-20: 5rem;
+  --s-24: 6rem;
+  --gutter: clamp(1rem, 4.2vw, 4rem);
+  --section: clamp(3.5rem, 7.6vw, 8rem);
+  --nav-gap: clamp(.85rem, 1.8vw, 2rem);
+  --tile-pad: clamp(1.15rem, 2.5vw, 2.4rem);
+  --feature-gap: clamp(2rem, 7vw, 8rem);
+  --tool-pad: clamp(1.25rem, 3.2vw, 3rem);
+  --membership-top: clamp(2.75rem, 5vw, 5rem);
+  --hero-tablet-height: clamp(25rem, 58vw, 31rem);
+  --panel-pad: clamp(1.25rem, 4.9vw, 4.7rem);
+  --wrap: 90rem;
+  --measure: 42rem;
+  --headline-measure: 16ch;
+  --header-height: 4.75rem;
+  --hero-height: clamp(31rem, 43vw, 40rem);
+  --detail-height: clamp(25rem, 40vw, 35rem);
+  --band-height: clamp(23rem, 35vw, 31.5rem);
+  --home-band-height: clamp(17rem, 23vw, 20rem);
+  --mobile-image-height: clamp(17rem, 77vw, 30rem);
+  --radius-sm: .55rem;
+  --radius: 1.05rem;
+  --radius-lg: 1.45rem;
+  --radius-pill: 100rem;
+  --stroke: 1px;
+  --focus-size: 2px;
+  --touch: 2.75rem;
+  --short-motion: 160ms ease;
+}

@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+.next
+out
+docs
+.env
+.env.*
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts

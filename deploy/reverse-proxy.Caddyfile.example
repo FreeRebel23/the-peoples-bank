@@ -1,0 +1,4 @@
+# In die vorhandene Konfiguration importieren, nachdem Domain und Zielport geprüft sind.
+bank.example.com {
+	reverse_proxy 127.0.0.1:8187
+}

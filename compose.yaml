@@ -1,0 +1,17 @@
+name: the-peoples-bank
+services:
+  web:
+    image: the-peoples-bank:${IMAGE_TAG:-local}
+    build:
+      context: .
+      args:
+        SITE_ORIGIN: "${SITE_ORIGIN:-http://localhost:8080}"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${BANK_PORT:-8080}:8080"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 96m
+    cpus: 0.5
