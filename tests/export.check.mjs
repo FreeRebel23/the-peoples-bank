@@ -119,3 +119,11 @@ test("Product pages display concrete conditions and keep demo labels out of the 
   assert.doesNotMatch(pages.get("/membership/"), /Orders pro Monat für|pro Einzelorder/);
   assert.match(pages.get("/impressum/"), /keine Bankgeschäfte abgewickelt/);
 });
+
+test("Peoples Cash explains access and depot settlement in customer language", () => {
+  const html = pages.get("/invest-save/peoples-cash/");
+  assert.match(html, /direkt aus deinem Cash-Guthaben bezahlen/);
+  assert.match(html, /Erlöse aus Wertpapierverkäufen fließen auf Peoples Cash/);
+  assert.match(html, /Peoples Cash kannst du auch ohne Depot nutzen/);
+  assert.doesNotMatch(html, /Produktarchitektur|fühlt sich im Alltag wie flexibles Tagesgeld/);
+});
