@@ -130,9 +130,9 @@ test("Peoples Cash explains access and depot settlement in customer language", (
 
 test("Each Life page exposes its own benefits and eligibility in the static HTML", () => {
   const expected = [
-    ["/life/young-life/", ["12 Monate Everyday für 0 €", "ersten Job", "Nachweis", "Gehaltshöhe", "30 Minuten", "25 €", "gegen Beleg"]],
-    ["/life/family-life/", ["25 € Startguthaben", "6 ausgeführte monatliche ETF-Sparraten", "je mindestens 10 €", "gehört deinem Kind", "zwei Zugänge", "45 Minuten", "Kalenderjahr"]],
-    ["/life/best-life/", ["60 Minuten Ruhestandscheck pro Jahr", "nächsten 10 Jahren", "45 Minuten zur Vermögensübergabe", "bis zu 150 €", "Als Mitglied", "einmalig", "Modernisierungsfinanzierung ausgezahlt"]],
+    ["/life/young-life/", ["Everyday für 0 € bis einschließlich 30", "ohne Mindestgehaltseingang", "150 € Startguthaben", "24 ausgeführte monatliche Sparraten", "je mindestens 25 €", "30 Minuten"]],
+    ["/life/family-life/", ["Familybonus: 0,10 % p. a.", "300.000 €", "25 € im Monat", "3.000 € insgesamt", "UnionDepot Komfort", "25 € Startguthaben", "6 ausgeführte monatliche ETF-Sparraten", "45 Minuten"]],
+    ["/life/best-life/", ["GoldCard mit 5 Reiseversicherungen für 84 €", "Auslandsreise-Krankenversicherung", "Reiserücktrittskosten-Versicherung", "Auslands-Schutzbrief", "Verkehrsmittel-Unfallversicherung", "Reise-Service-Versicherung", "4.000 €", "8.000 €", "60 Minuten Ruhestandscheck pro Jahr", "bis zu 150 €"]],
   ];
 
   for (const [route, conditions] of expected) {
@@ -148,14 +148,18 @@ test("Each Life page exposes its own benefits and eligibility in the static HTML
 test("Life benefits are discoverable from overviews and the relevant product terms", () => {
   for (const route of ["/", "/life/"]) {
     const html = pages.get(route).replace(/<!--.*?-->/g, "").replaceAll(" ", " ");
-    assert.match(html, /12 Monate ohne Kontogebühr/);
-    assert.match(html, /25 € Startguthaben/);
-    assert.match(html, /150 € zur Energieberatung/);
+    assert.match(html, /0 € Kontoführung bis einschließlich 30 Jahre/);
+    assert.match(html, /150 € Startguthaben/);
+    assert.match(html, /Familybonus von 0,10 % p\. a\./);
+    assert.match(html, /GoldCard mit 5 Reiseversicherungen für 84 €/);
   }
   const productLinks = [
     ["/banking/peoples-everyday/", "/life/young-life/#startvorteil"],
-    ["/life/peoples-kids/", "/life/family-life/#junior-startguthaben"],
+    ["/banking/peoples-everyday/", "/life/best-life/#goldcard-reiseschutz"],
+    ["/invest-save/peoples-invest-direct/", "/life/young-life/#etf-startguthaben"],
+    ["/home/", "/life/family-life/#familybonus"],
     ["/home/", "/life/best-life/#modernisierungszuschuss"],
+    ["/life/peoples-kids/", "/life/family-life/#junior-startguthaben"],
     ["/life/peoples-future/", "/life/best-life/#ruhestandscheck"],
   ];
   for (const [route, target] of productLinks) {

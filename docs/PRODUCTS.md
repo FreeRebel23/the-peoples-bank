@@ -38,7 +38,7 @@ Planung für Ruhestand, Vorsorge, langfristigen Vermögensaufbau, Vermögensstru
 
 ## Vorteile in den Lebenswelten
 
-Young Life ergänzt Everyday um zwölf Monate gebührenfreie Kontoführung für berechtigte Neueinsteiger. Family Life ergänzt das JuniorDepot um ein Startguthaben nach sechs Sparraten und das Gemeinschaftskonto um ein gemeinsam verwaltetes Haushaltsbudget. Best Life ergänzt Peoples Future um den jährlichen Ruhestandscheck und Peoples Home um eine Erstattung für Energieberatung bei ausgezahlter Modernisierungsfinanzierung. Die jeweiligen Zugangsvoraussetzungen stehen bei den [Lebenswelten](AUDIENCES.md).
+Young Life ergänzt Everyday um kostenlose Kontoführung bis einschließlich 30 Jahre sowie Invest Direct um 150 € Startguthaben nach 24 ETF-Sparraten. Family Life ergänzt Peoples Home um den Familybonus von 0,10 % p. a. der Finanzierungssumme als monatlichen Sparzuschuss (z. B. Bausparen oder Fondssparplan im UnionDepot Komfort) und das JuniorDepot um 25 € Startguthaben nach sechs Sparraten. Best Life stellt die GoldCard mit fünf Reiseversicherungen (84 € pro Jahr, umsatzabhängige Rückerstattung) in den Fokus und ergänzt Peoples Future um den jährlichen Ruhestandscheck sowie Peoples Home um bis zu 150 € für Energieberatung. Die jeweiligen Zugangsvoraussetzungen stehen bei den [Lebenswelten](AUDIENCES.md).
 
 ## Modellkonditionen
 

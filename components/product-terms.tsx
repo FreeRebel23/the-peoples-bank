@@ -11,8 +11,8 @@ export function ProductTerms({ detail }: { detail: Detail }) {
     case products.everyday:
       return <aside className="terms theme--sage">
         <strong>{euro(0)} Kontoführung ab {euro(everyday.salaryThreshold)} Gehalt im Monat</strong>
-        <p>Die reguläre Kontogebühr unterhalb der Gehaltsschwelle beträgt {euro(everyday.monthlyFee)} monatlich. Mit dem <a href={path(links.young + "#startvorteil")}>Young Life Startvorteil</a> kostet die Kontoführung in den ersten {lifeTerms.young.feeWaiverMonths} Monaten {euro(0)}. Eine Debitkarte pro Kontoinhaber und ein Gemeinschaftskonto sind inklusive.</p>
-        <p>Als Mitglied erhältst du {euro(salaryBudgetBonus)} zusätzliches Vorteilsbudget pro Kalenderjahr, wenn in den letzten drei Kalendermonaten jeweils mindestens {euro(everyday.salaryThreshold)} Gehalt eingegangen sind.</p>
+        <p>Die reguläre Kontogebühr unterhalb der Gehaltsschwelle beträgt {euro(everyday.monthlyFee)} monatlich. Mit dem <a href={path(links.young + "#startvorteil")}>Young Life Startvorteil</a> kostet die Kontoführung bis einschließlich {lifeTerms.young.freeUntilAge} Jahre {euro(0)} – ganz ohne Gehaltseingang. Eine Debitkarte pro Kontoinhaber und ein Gemeinschaftskonto sind inklusive.</p>
+        <p>Optional kannst du die <a href={path(links.best + "#goldcard-reiseschutz")}>GoldCard mit {lifeTerms.best.goldCardInsuranceCount} Reiseversicherungen</a> für {euro(lifeTerms.best.goldCardAnnualFee)} im Jahr mit umsatzabhängiger Rückerstattung ergänzen. Als Mitglied erhältst du zudem {euro(salaryBudgetBonus)} zusätzliches Vorteilsbudget pro Kalenderjahr, wenn in den letzten drei Kalendermonaten jeweils mindestens {euro(everyday.salaryThreshold)} Gehalt eingegangen sind.</p>
       </aside>;
     case products.cash:
       return <aside className="terms theme--peach">
@@ -25,7 +25,7 @@ export function ProductTerms({ detail }: { detail: Detail }) {
       return <aside className="terms theme--sage">
         <strong>{euro(direct.depotFee)} Depotführung · {euro(direct.savingsExecutionFee)} Sparplanausführung</strong>
         <p>Eine Onlineorder mit Best Execution kostet {euro(direct.bestExecutionFee)}. Wenn du den Handelsplatz vorgibst, zahlst du {euro(direct.bestExecutionFee)} plus {percent(direct.chosenVenueRate, 2)} des Ordervolumens, maximal {euro(direct.chosenVenueOrderCap)} Orderentgelt.</p>
-        <p>An ausländischen Börsen kommt ein Handelsplatzentgelt von {euro(direct.foreignVenueFee)} hinzu. Produktkosten, mögliche Ausgabeaufschläge bei Fondssparplänen und Fremdkosten können zusätzlich anfallen.</p>
+        <p>An ausländischen Börsen kommt ein Handelsplatzentgelt von {euro(direct.foreignVenueFee)} hinzu. Produktkosten, mögliche Ausgabeaufschläge bei Fondssparplänen und Fremdkosten können zusätzlich anfallen. Mit Young Life gibt es <a href={path(links.young + "#etf-startguthaben")}>{euro(lifeTerms.young.etfStarterCredit)} Startguthaben nach {lifeTerms.young.etfRequiredMonths} ETF-Sparraten</a>.</p>
         <p>Die Konditionen folgen dem <a href={direct.priceList}>Preis- und Leistungsverzeichnis für {direct.underlyingProduct}</a> von GENO Broker.</p>
       </aside>;
     case products.personal:
@@ -37,7 +37,7 @@ export function ProductTerms({ detail }: { detail: Detail }) {
       return <aside className="terms theme--peach">
         <strong>{home.initialSessionMinutes} Minuten Finanzierungsgespräch für {euro(0)}</strong>
         <p>Für Kauf, Neubau und Anschlussfinanzierung kannst du zwischen {home.fixedRateYears[0]}, {home.fixedRateYears[1]} und {home.fixedRateYears[2]} Jahren Zinsbindung wählen. Jährliche Sondertilgungen bis zu {percent(home.annualExtraRepaymentRate)} der ursprünglichen Darlehenssumme sind inklusive.</p>
-        <p>Bei einer ausgezahlten Modernisierungsfinanzierung erhalten Mitglieder mit Best Life <a href={path(links.best + "#modernisierungszuschuss")}>bis zu {euro(lifeTerms.best.energyAdviceReimbursement)} zur Energieberatung</a>.</p>
+        <p>Mit Family Life erhalten Mitglieder den <a href={path(links.family + "#familybonus")}>Familybonus von {percent(lifeTerms.family.familyBonusRate, 2)} p. a. der Finanzierungssumme</a> als monatlichen Zuschuss in einen Sparplan nach Wahl. Bei einer ausgezahlten Modernisierungsfinanzierung erhalten Mitglieder mit Best Life <a href={path(links.best + "#modernisierungszuschuss")}>bis zu {euro(lifeTerms.best.energyAdviceReimbursement)} zur Energieberatung</a>.</p>
       </aside>;
     case products.kids:
       return <aside className="terms theme--peach">
